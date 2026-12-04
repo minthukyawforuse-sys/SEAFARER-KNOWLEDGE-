@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Study Guide</title>
+    <meta name="theme-color" content="#0b1b2e">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <script>try{var t=localStorage.getItem('msg-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.toggle('dark',t==='dark');if(localStorage.getItem('msg-motion')==='off')document.documentElement.classList.add('no-motion')}catch(e){}</script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Myanmar -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Minimal Line/Solid Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Manrope', 'Noto Sans Myanmar', sans-serif;
+            background-color: #f4f5f7;
+            color: #111827;
+        }
+        .myanmar-text {
+            font-family: 'Noto Sans Myanmar', 'Manrope', sans-serif;
+            line-height: 1.75;
+        }
+        .panel-surface {
+            background-color: #f8f9fa;
+            border: 1px solid #e5e7eb;
+        }
+        /* Subtle minimalist scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    
+/* ===== Premium theme: deep navy + brass ===== */
+:root{--ink:#0b1b2e;--sea:#12466b;--brass:#c8a24b;--paper:#f3f1ec;--card:#ffffff;--line:#e6e2d8;--shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px -12px rgba(11,27,46,.18)}
+body{background:radial-gradient(1200px 500px at 90% -10%,rgba(200,162,75,.10),transparent 60%),var(--paper)!important;letter-spacing:-.005em}
+main .bg-white.rounded-2xl,main .rounded-2xl.bg-white{box-shadow:var(--shadow);border-color:var(--line)!important}
+.bg-blue-600{background-image:linear-gradient(135deg,var(--sea),var(--ink))!important;background-color:var(--ink)!important}
+.text-blue-600,.text-blue-700{color:var(--sea)!important}
+.nav-btn.bg-blue-600{box-shadow:inset 3px 0 0 var(--brass),0 6px 14px -8px rgba(11,27,46,.6)}
+#sidebar{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(18px)}
+.nav-btn{transition:background .2s,transform .15s}.nav-btn:active{transform:scale(.98)}
+h1,h2,h3{letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+/* ===== Stop-motion ===== */
+@keyframes stepPop{0%{opacity:0;transform:translateY(10px) rotate(-.6deg)}33%{opacity:.5;transform:translateY(5px) rotate(.4deg)}66%{opacity:.85;transform:translateY(2px) rotate(-.2deg)}100%{opacity:1;transform:none}}
+.fade-in{animation:stepPop .42s steps(1,end) both;animation-timing-function:linear}
+.fade-in{animation:stepPop .4s steps(4,end) both}
+.content-section svg[viewBox]{filter:url(#boil);border-radius:14px;background:linear-gradient(#faf8f2,#f1eee5);padding:6px}
+@keyframes frameStep{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(1px,-1px) rotate(.15deg)}50%{transform:translate(-1px,0) rotate(-.1deg)}75%{transform:translate(0,1px) rotate(.1deg)}100%{transform:translate(0,0) rotate(0)}}
+.content-section svg[viewBox]{animation:frameStep .9s steps(1,end) infinite}
+html.no-motion .content-section svg[viewBox],html.no-motion .fade-in{animation:none!important;filter:none}
+@media (prefers-reduced-motion:reduce){.content-section svg[viewBox],.fade-in{animation:none!important;filter:none}}
+/* ===== Dock ===== */
+#dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(11,27,46,.88);backdrop-filter:blur(14px);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#dock button{width:40px;height:40px;border-radius:999px;color:#e8dcc0;display:grid;place-items:center;position:relative;transition:background .2s}
+#dock button:hover{background:rgba(255,255,255,.12)}
+#dock .dot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:99px;background:var(--brass);display:none}
+#dock.has-update .dot{display:block}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;display:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#toast button{margin-left:10px;color:var(--ink);background:var(--brass);padding:4px 12px;border-radius:99px;font-weight:700}
+/* ===== Dark mode ===== */
+html.dark{color-scheme:dark;--paper:#07111d;--card:#0f2036;--line:#1d3350;--shadow:0 8px 24px -12px rgba(0,0,0,.7)}
+html.dark body{color:#e6edf6!important;background:radial-gradient(1000px 500px at 90% -10%,rgba(200,162,75,.08),transparent 60%),#07111d!important}
+html.dark #sidebar{background:rgba(9,22,38,.88)!important}
+html.dark header{background:rgba(9,22,38,.92)!important}
+html.dark .bg-white,html.dark .bg-white\/95{background-color:var(--card)!important}
+html.dark .bg-gray-50,html.dark .bg-gray-100,html.dark .panel-surface{background-color:#132a45!important}
+html.dark .hover\:bg-gray-100:hover{background-color:#173253!important}
+html.dark .text-gray-900,html.dark .text-gray-800{color:#f1f5fb!important}
+html.dark .text-gray-700,html.dark .text-gray-600{color:#c3d0e0!important}
+html.dark .text-gray-500,html.dark .text-gray-400{color:#8fa3bb!important}
+html.dark .border-gray-100,html.dark .border-gray-200,html.dark .border-gray-200\/90,html.dark .border-gray-300,html.dark .panel-surface{border-color:var(--line)!important}
+html.dark .nav-btn.bg-blue-600 .bg-white\/20{background:rgba(255,255,255,.2)!important}
+html.dark .text-blue-600,html.dark .text-blue-700{color:#9cc4ff!important}
+html.dark .bg-blue-600,html.dark .bg-blue-600 *{color:#fff!important}
+html.dark .bg-blue-600{background-image:linear-gradient(135deg,#1b6aa5,#0e2a47)!important}
+html.dark .content-section svg[viewBox]{background:linear-gradient(#e9e5d8,#dcd7c6)}
+html.dark ::-webkit-scrollbar-thumb{background:#2a4467}
+html.dark .bg-blue-50,html.dark .bg-blue-100{background-color:rgba(59,130,246,.14)!important}html.dark .text-blue-500,html.dark .text-blue-600,html.dark .text-blue-700,html.dark .text-blue-800,html.dark .text-blue-900{color:#9cc4ff!important}html.dark .border-blue-100,html.dark .border-blue-200,html.dark .border-blue-300{border-color:rgba(59,130,246,.35)!important}
+html.dark .bg-red-50,html.dark .bg-red-100{background-color:rgba(239,68,68,.14)!important}html.dark .text-red-500,html.dark .text-red-600,html.dark .text-red-700,html.dark .text-red-800,html.dark .text-red-900{color:#fca5a5!important}html.dark .border-red-100,html.dark .border-red-200,html.dark .border-red-300{border-color:rgba(239,68,68,.35)!important}
+html.dark .bg-amber-50,html.dark .bg-amber-100{background-color:rgba(245,158,11,.14)!important}html.dark .text-amber-500,html.dark .text-amber-600,html.dark .text-amber-700,html.dark .text-amber-800,html.dark .text-amber-900{color:#fcd34d!important}html.dark .border-amber-100,html.dark .border-amber-200,html.dark .border-amber-300{border-color:rgba(245,158,11,.35)!important}
+html.dark .bg-yellow-50,html.dark .bg-yellow-100{background-color:rgba(234,179,8,.14)!important}html.dark .text-yellow-500,html.dark .text-yellow-600,html.dark .text-yellow-700,html.dark .text-yellow-800,html.dark .text-yellow-900{color:#fde047!important}html.dark .border-yellow-100,html.dark .border-yellow-200,html.dark .border-yellow-300{border-color:rgba(234,179,8,.35)!important}
+html.dark .bg-green-50,html.dark .bg-green-100{background-color:rgba(34,197,94,.14)!important}html.dark .text-green-500,html.dark .text-green-600,html.dark .text-green-700,html.dark .text-green-800,html.dark .text-green-900{color:#86efac!important}html.dark .border-green-100,html.dark .border-green-200,html.dark .border-green-300{border-color:rgba(34,197,94,.35)!important}
+html.dark .bg-emerald-50,html.dark .bg-emerald-100{background-color:rgba(16,185,129,.14)!important}html.dark .text-emerald-500,html.dark .text-emerald-600,html.dark .text-emerald-700,html.dark .text-emerald-800,html.dark .text-emerald-900{color:#6ee7b7!important}html.dark .border-emerald-100,html.dark .border-emerald-200,html.dark .border-emerald-300{border-color:rgba(16,185,129,.35)!important}
+html.dark .bg-orange-50,html.dark .bg-orange-100{background-color:rgba(249,115,22,.14)!important}html.dark .text-orange-500,html.dark .text-orange-600,html.dark .text-orange-700,html.dark .text-orange-800,html.dark .text-orange-900{color:#fdba74!important}html.dark .border-orange-100,html.dark .border-orange-200,html.dark .border-orange-300{border-color:rgba(249,115,22,.35)!important}
+html.dark .bg-sky-50,html.dark .bg-sky-100{background-color:rgba(14,165,233,.14)!important}html.dark .text-sky-500,html.dark .text-sky-600,html.dark .text-sky-700,html.dark .text-sky-800,html.dark .text-sky-900{color:#7dd3fc!important}html.dark .border-sky-100,html.dark .border-sky-200,html.dark .border-sky-300{border-color:rgba(14,165,233,.35)!important}
+html.dark .bg-indigo-50,html.dark .bg-indigo-100{background-color:rgba(99,102,241,.14)!important}html.dark .text-indigo-500,html.dark .text-indigo-600,html.dark .text-indigo-700,html.dark .text-indigo-800,html.dark .text-indigo-900{color:#a5b4fc!important}html.dark .border-indigo-100,html.dark .border-indigo-200,html.dark .border-indigo-300{border-color:rgba(99,102,241,.35)!important}
+html.dark .bg-purple-50,html.dark .bg-purple-100{background-color:rgba(168,85,247,.14)!important}html.dark .text-purple-500,html.dark .text-purple-600,html.dark .text-purple-700,html.dark .text-purple-800,html.dark .text-purple-900{color:#d8b4fe!important}html.dark .border-purple-100,html.dark .border-purple-200,html.dark .border-purple-300{border-color:rgba(168,85,247,.35)!important}
+html.dark .bg-rose-50,html.dark .bg-rose-100{background-color:rgba(244,63,94,.14)!important}html.dark .text-rose-500,html.dark .text-rose-600,html.dark .text-rose-700,html.dark .text-rose-800,html.dark .text-rose-900{color:#fda4af!important}html.dark .border-rose-100,html.dark .border-rose-200,html.dark .border-rose-300{border-color:rgba(244,63,94,.35)!important}
+html.dark .bg-teal-50,html.dark .bg-teal-100{background-color:rgba(20,184,166,.14)!important}html.dark .text-teal-500,html.dark .text-teal-600,html.dark .text-teal-700,html.dark .text-teal-800,html.dark .text-teal-900{color:#5eead4!important}html.dark .border-teal-100,html.dark .border-teal-200,html.dark .border-teal-300{border-color:rgba(20,184,166,.35)!important}
+html.dark .bg-cyan-50,html.dark .bg-cyan-100{background-color:rgba(6,182,212,.14)!important}html.dark .text-cyan-500,html.dark .text-cyan-600,html.dark .text-cyan-700,html.dark .text-cyan-800,html.dark .text-cyan-900{color:#67e8f9!important}html.dark .border-cyan-100,html.dark .border-cyan-200,html.dark .border-cyan-300{border-color:rgba(6,182,212,.35)!important}
+.role-chip.on{background:var(--ink);color:#fff!important;border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--brass)}html.dark .role-chip.on{background:#1b6aa5;border-color:#1b6aa5}</style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 py-3.5 sticky top-0 z-30 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                <img src="icon.svg" alt="" class="w-full h-full rounded-full object-cover">
+            </div>
+            <div>
+                <h1 class="font-semibold text-sm text-gray-900 leading-tight">Deck Marine Guide</h1>
+                <p class="text-[11px] text-gray-500">Categorized · Cadets &amp; Ratings</p>
+            </div>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:outline-none transition-colors">
+            <i class="fa-solid fa-bars text-base"></i>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex min-h-screen relative">
+        
+        <!-- Sidebar Backdrop for Mobile -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-gray-900/20 backdrop-blur-xs z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Minimalist Categorized Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-gray-200 text-gray-600 flex flex-col transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0">
+            <!-- Brand / Logo -->
+            <div class="px-5 py-5 border-b border-gray-100 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                        <img src="icon.svg" alt="" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="font-semibold text-gray-900 text-base tracking-tight">Deck Q&amp;A</h1>
+                        <p class="text-xs text-blue-600 font-medium">Categorized Marine Guide</p>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-gray-900 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Categorized Navigation Links -->
+            <div id="role-bar" class="px-3 pt-3 flex flex-wrap gap-1.5 text-xs"><button data-role="all" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">All</button><button data-role="cadet" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">Deck Cadet</button><button data-role="rating" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">Deck Rating</button><button data-role="ecadet" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">Engine Cadet</button><button data-role="erating" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">Engine Rating</button><button data-role="catering" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">Catering</button><button data-role="others" class="role-chip px-2.5 py-1 rounded-full border border-gray-200 text-gray-600 font-semibold">Others</button></div>
+            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-4" id="nav-menu">
+                <!-- Category 1 -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        Cat 1 · Conventions &amp; Regs
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="showSection('sec-1')" data-target="sec-1" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors bg-blue-600 text-white">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-white/20 text-white">01</span>
+                            <span class="truncate">IMO Conventions &amp; Codes</span>
+                        </button>
+                        <button onclick="showSection('sec-9')" data-target="sec-9" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">02</span>
+                            <span class="truncate">Garbage &amp; Special Areas</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        Cat 2 · Emergency, LSA &amp; FFA
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="showSection('sec-2')" data-target="sec-2" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">03</span>
+                            <span class="truncate">Alarms, LSA/FFA &amp; SCBA</span>
+                        </button>
+                        <button onclick="showSection('sec-4')" data-target="sec-4" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">04</span>
+                            <span class="truncate">Fire Triangle &amp; Classes</span>
+                        </button>
+                        <button onclick="showSection('sec-5')" data-target="sec-5" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">05</span>
+                            <span class="truncate">SOPEP &amp; Oil Spill Gear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        Cat 3 · Deck Ops &amp; Navigation
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="showSection('sec-6')" data-target="sec-6" data-roles="cadet rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">06</span>
+                            <span class="truncate">Duties of Deck Ratings</span>
+                        </button>
+                        <button onclick="showSection('sec-3')" data-target="sec-3" data-roles="cadet rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">07</span>
+                            <span class="truncate">Gangway Watch Duties</span>
+                        </button>
+                        <button onclick="showSection('sec-8')" data-target="sec-8" data-roles="cadet rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">08</span>
+                            <span class="truncate">Mooring &amp; Snap Back</span>
+                        </button>
+                        <button onclick="showSection('sec-7')" data-target="sec-7" data-roles="cadet rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">09</span>
+                            <span class="truncate">Navigation &amp; GMDSS</span>
+                        </button>
+                        <button onclick="showSection('sec-12')" data-target="sec-12" data-roles="cadet rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">10</span>
+                            <span class="truncate">Signal Flags &amp; Signals</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        Cat 4 · New Joiners &amp; Ship Gear
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="showSection('sec-10')" data-target="sec-10" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">11</span>
+                            <span class="truncate">New Seafarers Guide</span>
+                        </button>
+                        <button onclick="showSection('sec-11')" data-target="sec-11" data-roles="cadet rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">12</span>
+                            <span class="truncate">Ship Parts, Signs &amp; Gear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        Cat 5 · STCW &amp; Safe Working
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="showSection('sec-13')" data-target="sec-13" data-roles="all" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">13</span>
+                            <span class="truncate">STCW, Rest Hours &amp; Enclosed Space</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">Role Guides</div>
+                    <div class="space-y-1">
+                        <button onclick="showSection('sec-14')" data-target="sec-14" data-roles="cadet" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">14</span>
+                            <span class="truncate">Deck Cadet</span>
+                        </button>
+                        <button onclick="showSection('sec-15')" data-target="sec-15" data-roles="rating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">15</span>
+                            <span class="truncate">Deck Rating</span>
+                        </button>
+                        <button onclick="showSection('sec-16')" data-target="sec-16" data-roles="ecadet" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">16</span>
+                            <span class="truncate">Engine Cadet</span>
+                        </button>
+                        <button onclick="showSection('sec-17')" data-target="sec-17" data-roles="erating" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">17</span>
+                            <span class="truncate">Engine Rating</span>
+                        </button>
+                        <button onclick="showSection('sec-18')" data-target="sec-18" data-roles="catering" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">18</span>
+                            <span class="truncate">Catering</span>
+                        </button>
+                        <button onclick="showSection('sec-19')" data-target="sec-19" data-roles="others" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+                            <span class="w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center bg-gray-100 text-gray-500">19</span>
+                            <span class="truncate">Ship Roles &amp; Others</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Footer Info -->
+            <div class="p-4 border-t border-gray-100 text-xs text-gray-500">
+                <div class="flex items-center justify-between">
+                    <span>View Mode</span>
+                    <button onclick="showAllSections()" class="text-blue-600 hover:underline font-medium">Show All Topics</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 px-4 py-6 sm:px-8 sm:py-10 lg:px-12 max-w-4xl mx-auto w-full">
+            
+            <!-- Minimal Card Header Intro -->
+            <div class="mb-6 bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/90">
+                <div class="flex items-center justify-between gap-3 mb-2.5">
+                    <div class="inline-flex items-center space-x-2 text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                        <span>MARINE INTERVIEW &amp; SHIPBOARD KNOWLEDGE</span>
+                    </div>
+                    <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">6 Roles · 19 Topics</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Deck Ratings &amp; Cadets Q&amp;A</h2>
+                <p class="text-gray-500 text-xs sm:text-sm mt-1.5 myanmar-text">
+                    သင်္ဘောဆိုင်ရာ အင်တာဗျူးမေးခွန်းများ၊ လုပ်ငန်းခွင်သုံး အသိပညာများနှင့် သင်ထောက်ကူ ပုံပြကားချပ်များကို Category ၄ ခုဖြင့် စနစ်တကျ ခွဲခြားစုစည်းထားပါသည်။
+                </p>
+
+                <!-- Quick Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-100">
+                    <button onclick="showSection('sec-1')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
+                        Cat 1: Conventions &amp; Regs
+                    </button>
+                    <button onclick="showSection('sec-2')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+                        Cat 2: Emergency, LSA &amp; FFA
+                    </button>
+                    <button onclick="showSection('sec-6')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+                        Cat 3: Deck Ops &amp; Nav
+                    </button>
+                    <button onclick="showSection('sec-10')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+                        Cat 4: New Joiners &amp; Gear
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= SECTION 1: CONVENTIONS ================= -->
+            <section id="sec-1" class="content-section fade-in space-y-5">
+                <div class="flex items-baseline justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 01 · Topic 01</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-0.5">Conventions &amp; Regulations</h3>
+                    </div>
+                </div>
+
+                <!-- Visual Aid: 4 Pillars of IMO -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-200/90">
+                    <h4 class="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3.5">
+                        The 4 Pillars of IMO (International Maritime Organization)
+                    </h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="font-bold text-gray-900 text-base">SOLAS</div>
+                            <div class="text-xs text-gray-500 mt-0.5">Ship &amp; Life Safety</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="font-bold text-gray-900 text-base">MARPOL</div>
+                            <div class="text-xs text-gray-500 mt-0.5">Marine Environment</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="font-bold text-gray-900 text-base">STCW</div>
+                            <div class="text-xs text-gray-500 mt-0.5">Crew Certification</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="font-bold text-gray-900 text-base">MLC 2006</div>
+                            <div class="text-xs text-gray-500 mt-0.5">Seafarer Rights</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- SOLAS -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">SOLAS — Long Form</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            International Convention for the Safety of Life at Sea.
+                        </p>
+                        <p class="text-sm text-gray-500 mt-2 myanmar-text">(ပင်လယ်ပြင် အသက်အန္တရာယ် ကင်းရှင်းရေးဆိုင်ရာ နိုင်ငံတကာ သဘောတူညီချက်)</p>
+                    </div>
+
+                    <!-- STCW -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">STCW — Full Form</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            International Convention on Standards of Training, Certification and Watchkeeping for Seafarers.
+                        </p>
+                        <p class="text-sm text-gray-500 mt-2 myanmar-text">(သင်္ဘောသားများ၏ လေ့ကျင့်ရေး၊ လက်မှတ်ထုတ်ပေးရေးနှင့် တာဝန်ကျ စောင့်ကြည့်ရေး စံနှုန်းများ)</p>
+                    </div>
+
+                    <!-- MLC -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90 md:col-span-2">
+                        <div class="text-xs font-medium text-blue-600 mb-2">MLC 2006 (Maritime Labour Convention) — Purpose &amp; 5 Titles</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Purpose: To protect seafarers' rights and ensure decent working and living conditions on board.
+                        </p>
+                        <p class="text-sm text-gray-500 mt-1 myanmar-text">(သင်္ဘောသားများ၏ အခွင့်အရေးနှင့် ကောင်းမွန်သော လုပ်ငန်းခွင်/နေထိုင်မှု ရရှိစေရန်)</p>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-100 panel-surface rounded-xl p-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2.5">5 Titles in MLC 2006</p>
+                            <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base font-medium text-gray-800">
+                                <li>Minimum requirements for seafarers to work on a ship <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(အသက် ၁၆ နှစ်ပြည့်ပြီးခြင်း၊ ဆေးအောင်ခြင်း)</span></li>
+                                <li>Conditions of employment <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(လစာ၊ အလုပ်ချိန်၊ အနားယူချိန်)</span></li>
+                                <li>Accommodation, recreational facilities, food and catering <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(နေထိုင်ခန်းနှင့် အစားအသောက်)</span></li>
+                                <li>Health protection, medical care, welfare and social security <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(ကျန်းမာရေး စောင့်ရှောက်မှု)</span></li>
+                                <li>Compliance and enforcement <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(လိုက်နာဆောင်ရွက်မှုနှင့် စစ်ဆေးခြင်း)</span></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- MARPOL -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">MARPOL 73/78 — 6 Annexes</div>
+                        <p class="text-sm sm:text-base font-semibold text-gray-900 leading-snug">
+                            International Convention for the Prevention of Pollution from Ships
+                        </p>
+                        <ul class="space-y-2 text-sm sm:text-base font-medium text-gray-800 mt-3 pt-3 border-t border-gray-100">
+                            <li><span class="font-bold text-blue-700">Annex I:</span> Oil <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(ရေနံနှင့် ဆီအမျိုးမျိုး)</span></li>
+                            <li><span class="font-bold text-blue-700">Annex II:</span> Noxious Liquid Substances in Bulk <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(အဆိပ်အတောက်အရည်များ)</span></li>
+                            <li><span class="font-bold text-blue-700">Annex III:</span> Harmful Substances in Packaged Form <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(ထုပ်ပိုးအန္တရာယ်ရှိပစ္စည်း)</span></li>
+                            <li><span class="font-bold text-blue-700">Annex IV:</span> Sewage <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(မိလ္လာရေ)</span></li>
+                            <li><span class="font-bold text-blue-700">Annex V:</span> Garbage <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(အမှိုက်သရိုက်)</span></li>
+                            <li><span class="font-bold text-blue-700">Annex VI:</span> Air Pollution <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(လေထုညစ်ညမ်းမှု)</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- ISM -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">ISM Code — Purpose, DPA &amp; SMS</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            International Safety Management Code
+                        </p>
+                        <ul class="space-y-3 text-sm sm:text-base text-gray-800 mt-3 pt-3 border-t border-gray-100">
+                            <li>
+                                <span class="text-xs uppercase tracking-wider text-gray-400 block">Purpose</span>
+                                <span class="font-medium">Ensure safety at sea, prevent human injury/loss of life, and avoid environmental damage.</span>
+                            </li>
+                            <li>
+                                <span class="text-xs uppercase tracking-wider text-gray-400 block">DPA</span>
+                                <span class="font-semibold text-gray-900">Designated Person Ashore</span> <span class="text-xs sm:text-sm text-gray-500 block myanmar-text">(သင်္ဘောနှင့် ကုမ္ပဏီကြား ဆက်သွယ်ပေးသူ)</span>
+                            </li>
+                            <li>
+                                <span class="text-xs uppercase tracking-wider text-gray-400 block">SMS</span>
+                                <span class="font-semibold text-gray-900">Safety Management System</span> <span class="text-xs sm:text-sm text-gray-500 block myanmar-text">(ဘေးကင်းရေး စီမံခန့်ခွဲမှု စနစ်)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ISPS -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90 md:col-span-2">
+                        <div class="text-xs font-medium text-blue-600 mb-2">ISPS Code — Security Levels, CSO, SSO, SSP</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            International Ship and Port Facility Security Code
+                        </p>
+                        <p class="text-sm sm:text-base font-medium text-gray-700 mt-1">
+                            Purpose: Detect security threats and take preventive measures against security incidents. <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(လုံခြုံရေး ခြိမ်းခြောက်မှုများကို ကြိုတင်ကာကွယ်ရန်)</span>
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
+                            <div class="p-3.5 rounded-xl panel-surface">
+                                <div class="text-xs font-semibold text-blue-600">Level 1</div>
+                                <div class="font-semibold text-gray-900 text-base mt-0.5">Normal</div>
+                                <div class="text-xs text-gray-500 myanmar-text">(ပုံမှန် အခြေအနေ)</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl panel-surface">
+                                <div class="text-xs font-semibold text-blue-600">Level 2</div>
+                                <div class="font-semibold text-gray-900 text-base mt-0.5">Heightened</div>
+                                <div class="text-xs text-gray-500 myanmar-text">(လုံခြုံရေး တိုးမြှင့်ထားချိန်)</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl panel-surface">
+                                <div class="text-xs font-semibold text-blue-700">Level 3</div>
+                                <div class="font-semibold text-gray-900 text-base mt-0.5">Exceptional</div>
+                                <div class="text-xs text-gray-500 myanmar-text">(အန္တရာယ် အမြင့်ဆုံးအချိန်)</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm sm:text-base font-medium text-gray-800 pt-3 border-t border-gray-100">
+                            <div><span class="font-bold text-blue-700">CSO:</span> Company Security Officer</div>
+                            <div><span class="font-bold text-blue-700">SSO:</span> Ship Security Officer</div>
+                            <div><span class="font-bold text-blue-700">SSP:</span> Ship Security Plan</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 2: SAFETY & EMERGENCY ================= -->
+            <section id="sec-2" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 02 · Topic 03</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Safety &amp; Emergency (Alarms, LSA/FFA &amp; SCBA)</h3>
+                </div>
+
+                <!-- Alarm Signals Box -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-200/90">
+                    <h4 class="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3.5">
+                        Emergency Alarm Signals &amp; Immediate Action
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 mb-1.5">Fire / General Emergency</div>
+                            <div class="flex items-center space-x-1 my-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-8 h-2 rounded-full bg-blue-600"></span>
+                            </div>
+                            <p class="text-base font-semibold text-gray-900">7+ short blasts &amp; 1 long blast</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 mb-1.5">Abandon Ship</div>
+                            <div class="flex items-center space-x-1.5 my-2 text-blue-700">
+                                <i class="fa-solid fa-bullhorn text-sm"></i>
+                                <span class="text-xs font-semibold uppercase tracking-wide">Master's Order</span>
+                            </div>
+                            <p class="text-base font-semibold text-gray-900">Verbal order via PA (Public Address) system</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 mb-1.5">Man Overboard (MOB)</div>
+                            <div class="flex items-center space-x-1.5 my-2">
+                                <span class="w-8 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-8 h-2 rounded-full bg-blue-600"></span>
+                                <span class="w-8 h-2 rounded-full bg-blue-600"></span>
+                            </div>
+                            <p class="text-base font-semibold text-gray-900">3 prolonged blasts on whistle</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <div class="text-xs font-medium text-blue-600 mb-1">Action Upon Hearing Alarm Signal</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Stop work immediately, put on warm clothes, grab lifejacket &amp; immersion suit, and proceed to the Muster Station.
+                        </p>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1 myanmar-text">(အလုပ်ချက်ချင်းရပ်၊ အနွေးထည်ဝတ်၊ Lifejacket နှင့် Immersion suit ယူပြီး Muster Station သို့ အမြန်သွားရမည်)</p>
+                    </div>
+                </div>
+
+                <!-- Muster List, LSA/FFA -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+                        <div class="pt-2 md:pt-0">
+                            <div class="text-xs font-semibold text-blue-600 uppercase">Muster List</div>
+                            <p class="text-base font-semibold text-gray-900 mt-1">Document showing crew emergency duties, muster station, and alarm signals.</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(အရေးပေါ်တာဝန်နှင့် စုရပ်ဖော်ပြသော စာရင်း)</p>
+                        </div>
+                        <div class="pt-4 md:pt-0 md:pl-4">
+                            <div class="text-xs font-semibold text-blue-600 uppercase">LSA</div>
+                            <p class="text-base font-semibold text-gray-900 mt-1">Life-Saving Appliances</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Lifeboat, Liferaft, Lifejacket, Lifebuoy</p>
+                        </div>
+                        <div class="pt-4 md:pt-0 md:pl-4">
+                            <div class="text-xs font-semibold text-blue-600 uppercase">FFA</div>
+                            <p class="text-base font-semibold text-gray-900 mt-1">Fire-Fighting Appliances</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Fire Extinguishers, Fire Hoses, Hydrants</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lifeboat vs Rescue Boat + Blue Marine SVG -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600 mb-3">Lifeboat vs. Rescue Boat</div>
+                    
+                    <div class="panel-surface rounded-xl p-4 mb-4 overflow-hidden">
+                        <svg viewBox="0 0 600 165" class="w-full h-auto max-h-40 mx-auto">
+                            <!-- Sea Water Line (Marine Blue) -->
+                            <path d="M0,125 Q75,119 150,125 T300,125 T450,125 T600,125 L600,165 L0,165 Z" fill="#dbeafe"/>
+                            <path d="M0,125 Q75,119 150,125 T300,125 T450,125 T600,125" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                            
+                            <!-- Left: Totally Enclosed Lifeboat -->
+                            <g transform="translate(40, 20)">
+                                <path d="M15,85 L205,85 L190,106 L30,106 Z" fill="#1d4ed8" stroke="#111827" stroke-width="1.5"/>
+                                <path d="M25,85 C35,46 185,46 195,85 Z" fill="#3b82f6" stroke="#111827" stroke-width="1.5"/>
+                                <rect x="75" y="60" width="20" height="10" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+                                <rect x="105" y="60" width="20" height="10" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+                                <rect x="135" y="60" width="20" height="10" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+                                <text x="110" y="22" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">LIFEBOAT (Enclosed)</text>
+                                <text x="110" y="37" font-size="10" fill="#4b5563" text-anchor="middle">All Crew Evacuation</text>
+                            </g>
+
+                            <!-- Divider -->
+                            <line x1="300" y1="15" x2="300" y2="150" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4"/>
+
+                            <!-- Right: Fast Rescue Boat + Liferaft -->
+                            <g transform="translate(325, 20)">
+                                <path d="M10,88 L135,88 L122,106 L22,106 Z" fill="#2563eb" stroke="#111827" stroke-width="1.5"/>
+                                <rect x="8" y="80" width="130" height="9" rx="4.5" fill="#1e3a8a"/>
+                                <rect x="65" y="63" width="16" height="17" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="135" y1="95" x2="175" y2="97" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3"/>
+                                <path d="M175,95 L235,95 L230,106 L180,106 Z" fill="#60a5fa" stroke="#111827" stroke-width="1"/>
+                                <path d="M178,95 C185,73 225,73 232,95 Z" fill="#93c5fd" stroke="#111827" stroke-width="1.5"/>
+                                
+                                <text x="120" y="22" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">RESCUE BOAT</text>
+                                <text x="120" y="37" font-size="10" fill="#4b5563" text-anchor="middle">MOB Rescue &amp; Tow Liferafts</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">Lifeboat</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Designed to evacuate and save all crew members when abandoning the ship.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(သင်္ဘောစွန့်ခွာချိန်တွင် သင်္ဘောသားအားလုံး အသက်ကယ်ရန် သုံးသည်)</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">Rescue Boat</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Fast boat designed to rescue persons in distress (Man Overboard) and marshal/tow liferafts.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(ရေထဲကျသူကို အမြန်ကယ်ဆယ်ရန်နှင့် Liferaft များကို စုစည်းဆွဲယူရန် သုံးသည်)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EEBD vs SCBA + Checks -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600 mb-3">EEBD vs. SCBA &amp; Pre-Donning Checks</div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">EEBD (Emergency Escape Breathing Device)</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Used ONLY for escaping from toxic or smoke-filled areas. Lasts 10–15 minutes.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(အန္တရာယ်ဇုန်မှ ထွက်ပြေးရန်သာ သုံးသည်၊ ၁၀-၁၅ မိနစ်ခန့်သာ ခံသည်)</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">SCBA (Self-Contained Breathing Apparatus)</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Used for firefighting and rescue operations. Lasts 30–45 minutes with warning whistle.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(မီးငြှိမ်းသတ်ရန်နှင့် ကယ်ဆယ်ရေးလုပ်ရန် သုံးသည်၊ မိနစ် ၃၀-၄၅ ခံသည်)</p>
+                        </div>
+                    </div>
+
+                    <!-- Pressure Values Grid -->
+                    <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+                        <div class="p-3 rounded-xl panel-surface">
+                            <div class="text-xs text-gray-500">Full Pressure</div>
+                            <div class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">80–90%</div>
+                            <div class="text-[11px] text-blue-600 font-medium">200–300 Bar</div>
+                        </div>
+                        <div class="p-3 rounded-xl panel-surface">
+                            <div class="text-xs text-gray-500">1-Min Leak Drop</div>
+                            <div class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">&le; 10 Bar</div>
+                            <div class="text-[11px] text-blue-600 font-medium">Max Allowed</div>
+                        </div>
+                        <div class="p-3 rounded-xl panel-surface">
+                            <div class="text-xs text-gray-500">Whistle Alarm</div>
+                            <div class="text-base sm:text-lg font-bold text-blue-700 mt-0.5">50–60 Bar</div>
+                            <div class="text-[11px] text-blue-600 font-medium">Low Air Warning</div>
+                        </div>
+                    </div>
+
+                    <h5 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2.5">6 Pre-Donning Checks for SCBA</h5>
+                    <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base font-medium text-gray-800">
+                        <li>Visual Inspection: <span class="font-normal text-gray-600">Check cylinder, straps, hoses, and face mask for damage/dirt.</span> <span class="font-normal text-xs sm:text-sm text-gray-400 myanmar-text">(အိုး၊ ကြိုး၊ ပိုက်နှင့် မျက်နှာဖုံး စစ်ဆေးခြင်း)</span></li>
+                        <li>Cylinder Pressure Check: <span class="font-normal text-gray-600">Open valve fully; must be <strong class="text-gray-900">80%–90% full (200–300 bar)</strong>.</span> <span class="font-normal text-xs sm:text-sm text-gray-400 myanmar-text">(လေဖိအား အနည်းဆုံး ၈၀-၉၀% ရှိရမည်)</span></li>
+                        <li>High-Pressure Leak Test: <span class="font-normal text-gray-600">Close valve and watch for 1 min; drop must not exceed <strong class="text-gray-900">10 bar</strong>.</span> <span class="font-normal text-xs sm:text-sm text-gray-400 myanmar-text">(၁ မိနစ်အတွင်း 10 bar ထက် ပိုမကျရ)</span></li>
+                        <li>Low-Pressure Whistle Test: <span class="font-normal text-gray-600">Bleed air slowly; warning whistle sounds at <strong class="text-gray-900">50–60 bar</strong>.</span> <span class="font-normal text-xs sm:text-sm text-gray-400 myanmar-text">(50-60 bar တွင် သတိပေးခရာ မြည်ရမည်)</span></li>
+                        <li>Face Mask Seal Test: <span class="font-normal text-gray-600">Wear mask, block inlet, and inhale to ensure no air leaks.</span> <span class="font-normal text-xs sm:text-sm text-gray-400 myanmar-text">(မျက်နှာဖုံး လေလုံ/မလုံ စစ်ဆေးခြင်း)</span></li>
+                        <li>Positive Pressure Check: <span class="font-normal text-gray-600">Connect demand valve and breathe to ensure smooth airflow.</span> <span class="font-normal text-xs sm:text-sm text-gray-400 myanmar-text">(လေအဝင်အထွက် စစ်ဆေးခြင်း)</span></li>
+                    </ol>
+                </div>
+
+                <!-- Enclosed Space & PTW -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">Enclosed Space — Nature &amp; Precautions</div>
+                        <p class="text-sm sm:text-base font-medium text-gray-800"><strong>Nature:</strong> Limited openings, poor ventilation, not for continuous occupancy, risk of toxic gas or low oxygen.</p>
+                        <p class="text-sm sm:text-base font-medium text-gray-800 mt-2"><strong>Examples:</strong> Cargo holds, ballast tanks, fuel tanks, void spaces, chain lockers.</p>
+                        <div class="mt-3 pt-3 border-t border-gray-100 text-sm sm:text-base font-semibold text-gray-900">
+                            Before Entering: Obtain Enclosed Space Entry Permit, ventilate, test atmosphere (<span class="text-blue-700 underline">Oxygen = 20.9%</span>), ensure lighting, and post a standby person at entrance.
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">Permit to Work (PTW)</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            A formal written authorization used to control hazardous work safely.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(အန္တရာယ်ရှိသော အလုပ်များ မလုပ်မီ တရားဝင် ခွင့်ပြုချက် ရယူရသည့် စနစ်)</p>
+                        <ul class="list-disc list-inside text-sm sm:text-base font-medium text-gray-800 space-y-1 mt-3 pt-3 border-t border-gray-100">
+                            <li>Hot Work (Welding / Gas cutting)</li>
+                            <li>Enclosed Space Entry</li>
+                            <li>Working Aloft <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(အမြင့်တက် အလုပ်လုပ်ခြင်း)</span></li>
+                            <li>Working Overside <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(သင်္ဘောဘေးအပြင်ထွက် အလုပ်လုပ်ခြင်း)</span></li>
+                            <li>Electrical Isolation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 3: GANGWAY WATCH ================= -->
+            <section id="sec-3" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 03 · Topic 07</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Duties of a Gangway Watch</h3>
+                </div>
+
+                <!-- SVG Diagram: Gangway Safety Setup -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <h4 class="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3">
+                        Safe Gangway Setup Diagram
+                    </h4>
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 600 165" class="w-full h-auto max-h-40 mx-auto">
+                            <!-- Ship Side -->
+                            <rect x="20" y="20" width="140" height="120" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+                            <text x="90" y="52" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle">SHIP SIDE</text>
+                            <!-- Lifebuoy with Line -->
+                            <circle cx="135" cy="45" r="12" fill="none" stroke="#2563eb" stroke-width="4"/>
+                            <text x="135" y="70" font-size="9" fill="#4b5563" text-anchor="middle">Lifebuoy</text>
+
+                            <!-- Quay / Pier -->
+                            <rect x="380" y="100" width="200" height="40" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+                            <text x="480" y="124" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">PIER / QUAY</text>
+
+                            <!-- Water -->
+                            <rect x="160" y="130" width="220" height="10" fill="#bfdbfe"/>
+
+                            <!-- Gangway Ladder -->
+                            <line x1="160" y1="52" x2="410" y2="100" stroke="#111827" stroke-width="4"/>
+                            <line x1="160" y1="36" x2="410" y2="84" stroke="#6b7280" stroke-width="1.5"/>
+                            <text x="290" y="62" font-size="10" font-weight="600" fill="#111827" text-anchor="middle" transform="rotate(11 290,62)">GANGWAY</text>
+
+                            <!-- Safety Net Underneath -->
+                            <path d="M165,68 Q285,122 395,103" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+                            <text x="275" y="118" font-size="10" font-weight="600" fill="#1d4ed8" text-anchor="middle">SAFETY NET SECURED</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-200/90 divide-y divide-gray-100">
+                    <div class="p-4 sm:p-5">
+                        <p class="text-base sm:text-lg font-semibold text-gray-900">1. Check identity cards (ID) of all visitors and record details in the visitor logbook.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(ဧည့်သည်များ၏ ID စစ်ဆေးပြီး စာအုပ်တွင် မှတ်တမ်းတင်ရန်)</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5">
+                        <p class="text-base sm:text-lg font-semibold text-gray-900">2. Inspect bags and parcels for prohibited items (drugs, weapons, alcohol).</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(တားမြစ်ပစ္စည်းများ မပါစေရန် အိတ်များ စစ်ဆေးရန်)</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5">
+                        <p class="text-base sm:text-lg font-semibold text-gray-900">3. Ensure the gangway is safe, properly rigged, and the safety net is secured beneath it.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(Gangway ခိုင်ခံ့မှုနှင့် အောက်ခံ ပိုက်ကွန် ရှိ/မရှိ စစ်ဆေးရန်)</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5">
+                        <p class="text-base sm:text-lg font-semibold text-gray-900">4. Tend mooring lines and adjust the gangway according to the rising/falling tide.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(ဒီရေ အတက်အကျပေါ် မူတည်၍ ကြိုးနှင့် Gangway ချိန်ညှိပေးရန်)</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5">
+                        <p class="text-base sm:text-lg font-semibold text-gray-900">5. Keep a lifebuoy with lifeline ready near the gangway and ensure good lighting at night.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(Lifebuoy အသင့်ထားရှိရန်နှင့် ညဘက် မီးအလင်းရောင် ကောင်းမွန်စေရန်)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 4: FIRE TRIANGLE & CLASSES ================= -->
+            <section id="sec-4" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 02 · Topic 04</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Fire Triangle &amp; Classes of Fire</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                    <!-- Fire Triangle Diagram (Marine Blue) -->
+                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-gray-200/90 flex flex-col items-center justify-center">
+                        <div class="text-xs font-medium uppercase tracking-wider text-blue-600 mb-3">Fire Triangle</div>
+                        <svg viewBox="0 0 300 250" class="w-full max-w-[240px] h-auto">
+                            <polygon points="150,32 42,215 258,215" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+                            <text x="150" y="148" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">FIRE</text>
+                            <text x="150" y="164" font-size="10" fill="#3b82f6" text-anchor="middle">3 Elements</text>
+                            
+                            <rect x="95" y="4" width="110" height="22" rx="6" fill="#2563eb"/>
+                            <text x="150" y="19" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">HEAT (အပူ)</text>
+
+                            <rect x="8" y="222" width="110" height="22" rx="6" fill="#2563eb"/>
+                            <text x="63" y="237" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">FUEL (လောင်စာ)</text>
+
+                            <rect x="172" y="222" width="120" height="22" rx="6" fill="#2563eb"/>
+                            <text x="232" y="237" font-size="10" font-weight="600" fill="#ffffff" text-anchor="middle">OXYGEN (အောက်ဆီဂျင်)</text>
+                        </svg>
+                        <p class="text-base font-semibold text-center text-gray-900 mt-3">Heat + Fuel + Oxygen</p>
+                        <p class="text-xs text-center text-gray-500 mt-0.5">Remove any one element to extinguish fire.</p>
+                    </div>
+
+                    <!-- Classes of Fire List -->
+                    <div class="lg:col-span-3 bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium uppercase tracking-wider text-blue-600 mb-3">5 Classes of Fire</div>
+                        <div class="divide-y divide-gray-100">
+                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                                <div>
+                                    <span class="font-semibold text-gray-900 text-base">Class A: Solid Materials</span>
+                                    <p class="text-xs sm:text-sm text-gray-500">Wood, paper, cloth, trash</p>
+                                </div>
+                                <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium self-start sm:self-center">Water, Foam, Dry Powder</span>
+                            </div>
+
+                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                                <div>
+                                    <span class="font-semibold text-gray-900 text-base">Class B: Flammable Liquids</span>
+                                    <p class="text-xs sm:text-sm text-gray-500">Oil, fuel, paint, grease</p>
+                                </div>
+                                <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium self-start sm:self-center">Foam, Carbon Dioxide (CO₂), Dry Powder</span>
+                            </div>
+
+                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                                <div>
+                                    <span class="font-semibold text-gray-900 text-base">Class C: Flammable Gases</span>
+                                    <p class="text-xs sm:text-sm text-gray-500">Propane, butane, methane</p>
+                                </div>
+                                <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium self-start sm:self-center">Dry Chemical Powder (DCP)</span>
+                            </div>
+
+                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                                <div>
+                                    <span class="font-semibold text-gray-900 text-base">Class D: Combustible Metals</span>
+                                    <p class="text-xs sm:text-sm text-gray-500">Magnesium, aluminum, sodium</p>
+                                </div>
+                                <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium self-start sm:self-center">Special Dry Powder</span>
+                            </div>
+
+                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                                <div>
+                                    <span class="font-semibold text-gray-900 text-base">Class F (or K): Cooking Oils/Fats</span>
+                                    <p class="text-xs sm:text-sm text-gray-500">Galley deep-fat fryers</p>
+                                </div>
+                                <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium self-start sm:self-center">Wet Chemical</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm font-medium text-gray-600 mt-3 pt-3 border-t border-gray-100">*For energized <strong class="text-gray-900">Electrical fires</strong>, use <strong class="text-blue-700">Carbon Dioxide (CO₂)</strong> or <strong class="text-blue-700">Dry Chemical Powder (DCP)</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 5: SOPEP ================= -->
+            <section id="sec-5" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 02 · Topic 05</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">SOPEP &amp; Equipments</h3>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <div class="pb-4 border-b border-gray-100">
+                        <div class="text-xs font-medium text-blue-600 mb-1">Shipboard Oil Pollution Emergency Plan</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            An emergency plan carried on board to respond to oil spills on deck or into the sea.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(သင်္ဘောပေါ်နှင့် ပင်လယ်ထဲသို့ ဆီဖိတ်စင်မှု ဖြစ်ပွားပါက အရေးပေါ် တုံ့ပြန်ဖြေရှင်းရန် စီမံချက်)</p>
+                    </div>
+
+                    <div class="text-xs font-medium uppercase tracking-wider text-gray-400 mt-4 mb-3">SOPEP Equipments</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="p-3.5 panel-surface rounded-xl">
+                            <div class="text-base font-semibold text-gray-900">Oil Absorbent Pads &amp; Booms</div>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">ဆီစုပ်ဖော့ပြားနှင့် တန်းများ</div>
+                        </div>
+                        <div class="p-3.5 panel-surface rounded-xl">
+                            <div class="text-base font-semibold text-gray-900">Sawdust</div>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">လွှစာမှုန့်အိတ်များ</div>
+                        </div>
+                        <div class="p-3.5 panel-surface rounded-xl">
+                            <div class="text-base font-semibold text-gray-900">Non-sparking Shovels &amp; Brooms</div>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">မီးပွားမထွက်သော ဂေါ်ပြား/တံမြက်စည်း</div>
+                        </div>
+                        <div class="p-3.5 panel-surface rounded-xl">
+                            <div class="text-base font-semibold text-gray-900">Scupper Plugs</div>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">ရေထွက်ပေါက် ပိတ်ဆို့တုံးများ</div>
+                        </div>
+                        <div class="p-3.5 panel-surface rounded-xl">
+                            <div class="text-base font-semibold text-gray-900">Empty Drums &amp; Wilden Pump</div>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">ဆီထည့်ရန် ပုံးခွံနှင့် စုပ်စက်</div>
+                        </div>
+                        <div class="p-3.5 panel-surface rounded-xl">
+                            <div class="text-base font-semibold text-gray-900">PPE (Personal Protective Equipment)</div>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">လက်အိတ်၊ မျက်မှန်နှင့် ဓာတုဝတ်စုံ</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 6: DUTIES OF DECK RATINGS ================= -->
+            <section id="sec-6" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 03 · Topic 06</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Duties of Deck Ratings (OS / AB)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-semibold text-blue-600 uppercase mb-1.5">01. Deck Maintenance</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Chipping, scraping, priming, painting, washing decks, and greasing deck machinery.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(သံချေးခွာခြင်း၊ ဆေးသုတ်ခြင်းနှင့် စက်ပစ္စည်းများ အမဲဆီထိုးခြင်း)</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-semibold text-blue-600 uppercase mb-1.5">02. Bridge Watchkeeping</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Steering the ship (Helmsman) and keeping a proper lookout on the bridge.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(ပဲ့ကိုင်ခြင်းနှင့် ကင်းစောင့်ကြည့်ခြင်း)</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-semibold text-blue-600 uppercase mb-1.5">03. Mooring &amp; Anchoring</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Handling mooring lines, winches, and windlass during berthing, unberthing, and anchoring.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(သင်္ဘောကပ်/ခွာ ချိန်နှင့် ကျောက်ချချိန်တွင် ကြိုးကိုင်ခြင်း)</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-semibold text-blue-600 uppercase mb-1.5">04. Cargo &amp; Gangway Watch</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Opening/closing hatch covers, lashing cargo, cleaning holds, and keeping gangway watch in port.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(ကုန်ပေါက်ဖုံး အဖွင့်အပိတ်၊ ကုန်ချည်နှောင်ခြင်းနှင့် ဆိပ်ကမ်းကင်းစောင့်ခြင်း)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 7: NAVIGATION EQUIPMENTS ================= -->
+            <section id="sec-7" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 03 · Topic 09</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Navigation Equipments</h3>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-200/90 divide-y divide-gray-100">
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">01. RADAR / ARPA</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Radio Detection and Ranging / Automatic Radar Plotting Aid</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">Detects targets, distance, and helps avoid collisions. (အခြားသင်္ဘောများကို ထောက်လှမ်းရန်)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">02. ECDIS</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Electronic Chart Display and Information System</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(အီလက်ထရွန်းနစ် ရေကြောင်းပြ မြေပုံ)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">03. GPS</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Global Positioning System</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(သင်္ဘော၏ တည်နေရာ ပြစနစ်)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">04. Gyro &amp; Magnetic Compass</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Shows the ship's true and magnetic heading/direction.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(သင်္ဘော ဦးတည်ရာ အရပ်မျက်နှာ ပြကိရိယာ)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">05. AIS</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Automatic Identification System</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(အနီးနားရှိ သင်္ဘောများ၏ အချက်အလက် ပြသည့်စနစ်)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">06. Echo Sounder</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Measures depth of water beneath the ship's keel.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(ရေအနက် တိုင်းတာသည့် ကိရိယာ)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">07. VDR</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Voyage Data Recorder (Ship's Black Box)</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(ခရီးစဉ် မှတ်တမ်းတင်စက်)</p>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-blue-600">08. GMDSS Equipments</span>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 mt-0.5">Global Maritime Distress and Safety System</p>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">VHF (Very High Frequency), MF/HF, NAVTEX, EPIRB (Emergency Position Indicating Radio Beacon), SART (Search and Rescue Transponder).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 8: MOORING & SNAP BACK ZONE ================= -->
+            <section id="sec-8" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 03 · Topic 08</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Mooring Operation &amp; Snap Back Zone</h3>
+                </div>
+
+                <!-- SVG Diagram for Snap Back Zone (Marine Blue) -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <h4 class="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3">
+                        Mooring Line &amp; Snap Back Zone Diagram
+                    </h4>
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 600 190" class="w-full h-auto max-h-48 mx-auto">
+                            <!-- Pier / Jetty -->
+                            <rect x="0" y="150" width="600" height="40" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+                            <text x="300" y="174" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">QUAY / PIER (ဆိပ်ကမ်းတံတား)</text>
+                            
+                            <!-- Bollards -->
+                            <circle cx="120" cy="158" r="6" fill="#1e3a8a"/>
+                            <circle cx="480" cy="158" r="6" fill="#1e3a8a"/>
+
+                            <!-- Ship Deck Hull -->
+                            <path d="M140,32 L460,32 L500,72 L460,112 L140,112 L100,72 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                            <text x="300" y="76" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle">SHIP DECK</text>
+
+                            <!-- Winch on Deck -->
+                            <rect x="200" y="58" width="28" height="28" rx="4" fill="#2563eb"/>
+                            <text x="214" y="51" font-size="10" fill="#4b5563" text-anchor="middle">Winch</text>
+
+                            <!-- Fairlead / Chock -->
+                            <circle cx="170" cy="112" r="4.5" fill="#111827"/>
+
+                            <!-- Snap Back Danger Cone (Blue Marine Highlight) -->
+                            <polygon points="170,112 245,42 135,42" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4"/>
+                            <text x="190" y="37" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">SNAP BACK ZONE</text>
+
+                            <!-- Tensioned Mooring Line -->
+                            <line x1="214" y1="72" x2="170" y2="112" stroke="#111827" stroke-width="2.5"/>
+                            <line x1="170" y1="112" x2="120" y2="158" stroke="#111827" stroke-width="2.5"/>
+
+                            <!-- Safe Crew Position -->
+                            <circle cx="380" cy="76" r="6.5" fill="#0284c7"/>
+                            <text x="380" y="96" font-size="10" font-weight="600" fill="#0369a1" text-anchor="middle">SAFE POSITION</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <div class="text-xs font-medium text-blue-600 mb-2">Mooring Operation</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            Securing a ship to a pier, quay, or buoy using mooring lines (Head, Stern, Breast, Spring lines) to prevent drifting.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 myanmar-text">(သင်္ဘော ရွေ့လျားမသွားစေရန် ဆိပ်ကမ်းတိုင်များတွင် ကြိုးချည်နှောင် ထိန်းသိမ်းခြင်း လုပ်ငန်းစဉ်)</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-blue-200">
+                        <div class="text-xs font-semibold text-blue-600 mb-2">Snap Back Zone</div>
+                        <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                            The dangerous area where a mooring line will recoil (whip back) with extreme force if it parts under tension.
+                        </p>
+                        <p class="text-sm font-semibold text-blue-700 mt-2">Rule: NEVER stand in a snap-back zone or inside the bight (loop) of a rope.</p>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(ကြိုးပြတ်ထွက်ပါက အရှိန်ပြင်းစွာ ပြန်ရိုက်ခတ်နိုင်သည့် နေရာဖြစ်၍ လုံးဝ မရပ်ရပါ)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 9: GARBAGE & SPECIAL AREAS ================= -->
+            <section id="sec-9" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 01 · Topic 02</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Garbage &amp; Special Areas (MARPOL Annex V)</h3>
+                </div>
+
+                <!-- Golden Rule Notice (Marine Blue) -->
+                <div class="bg-white p-4 rounded-2xl border-l-4 border-l-blue-600 border border-gray-200/90">
+                    <h4 class="font-bold text-gray-900 text-base sm:text-lg">GOLDEN RULE: NO PLASTICS IN THE SEA</h4>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">ပလတ်စတစ် အမှိုက်များကို မည်သည့်ပင်လယ်ပြင်တွင်မှ လုံးဝ စွန့်ပစ်ခွင့် မရှိပါ။</p>
+                </div>
+
+                <!-- Garbage Color Coding -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <h4 class="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3">Garbage Segregation &amp; Categories (A to I)</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <div class="p-3 rounded-xl panel-surface">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block mb-1"></span>
+                            <div class="font-semibold text-gray-900 text-sm">Cat A: Plastics</div>
+                            <div class="text-xs text-gray-500">Red / Yellow Bin</div>
+                        </div>
+                        <div class="p-3 rounded-xl panel-surface">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block mb-1"></span>
+                            <div class="font-semibold text-gray-900 text-sm">Cat B: Food Waste</div>
+                            <div class="text-xs text-gray-500">Green Bin</div>
+                        </div>
+                        <div class="p-3 rounded-xl panel-surface">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block mb-1"></span>
+                            <div class="font-semibold text-gray-900 text-sm">Cat C: Domestic</div>
+                            <div class="text-xs text-gray-500">Blue / Black Bin</div>
+                        </div>
+                        <div class="p-3 rounded-xl panel-surface">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-600 inline-block mb-1"></span>
+                            <div class="font-semibold text-gray-900 text-sm">Cat D–I: Other</div>
+                            <div class="text-xs text-gray-500">Oil, Ash, Op, E-waste</div>
+                        </div>
+                    </div>
+
+                    <div class="text-sm sm:text-base text-gray-700 space-y-2 pt-3 border-t border-gray-100">
+                        <p><strong class="text-gray-900">9 Categories:</strong> <strong>A:</strong> Plastics | <strong>B:</strong> Food waste | <strong>C:</strong> Domestic waste (paper, glass, metal) | <strong>D:</strong> Cooking oil | <strong>E:</strong> Incinerator ashes | <strong>F:</strong> Operational waste | <strong>G:</strong> Animal carcasses | <strong>H:</strong> Fishing gear | <strong>I:</strong> E-waste.</p>
+                        <p class="pt-1 font-semibold text-gray-900">GMP (Garbage Management Plan) &amp; GRB (Garbage Record Book): <span class="font-normal text-gray-700">Mandatory for ships of <strong class="text-blue-700">100 GT (Gross Tonnage) and above</strong> or certified to carry <strong class="text-blue-700">15 or more persons</strong>.</span></p>
+                    </div>
+                </div>
+
+                <!-- Discharge Rules Comparison -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Outside Special Areas</span>
+                        <ul class="space-y-3 text-sm sm:text-base font-semibold text-gray-900 mt-3">
+                            <li>Comminuted/Ground (&lt; 25 mm): <span class="underline text-blue-700">&ge; 3 NM (Nautical Miles)</span> from nearest land while en route. <span class="font-normal text-xs sm:text-sm text-gray-500 block myanmar-text">(ကြိတ်ချေပြီးပါက ၃ မိုင်အကွာ)</span></li>
+                            <li>Un-ground Food Waste: <span class="underline text-blue-700">&ge; 12 NM (Nautical Miles)</span> from nearest land while en route. <span class="font-normal text-xs sm:text-sm text-gray-500 block myanmar-text">(မကြိတ်ချေရသေးပါက ၁၂ မိုင်အကွာ)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Inside Special Areas</span>
+                        <ul class="space-y-3 text-sm sm:text-base font-semibold text-gray-900 mt-3">
+                            <li>ONLY Comminuted Food Waste (&lt; 25 mm): <span class="underline text-blue-700">&ge; 12 NM</span> from nearest land while en route.</li>
+                            <li>Antarctic Area: <span class="text-blue-700">ZERO discharge allowed</span>.</li>
+                            <li class="font-normal text-gray-600">All other garbage must be discharged at Port Reception Facilities.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 8 Special Areas List -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600 mb-3">8 Special Areas under MARPOL Annex V</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-sm sm:text-base font-medium text-gray-800">
+                        <div class="p-2.5 panel-surface rounded-xl">1. Mediterranean Sea</div>
+                        <div class="p-2.5 panel-surface rounded-xl">2. Baltic Sea</div>
+                        <div class="p-2.5 panel-surface rounded-xl">3. Black Sea</div>
+                        <div class="p-2.5 panel-surface rounded-xl">4. Red Sea</div>
+                        <div class="p-2.5 panel-surface rounded-xl">5. "Gulfs" Area</div>
+                        <div class="p-2.5 panel-surface rounded-xl">6. North Sea</div>
+                        <div class="p-2.5 panel-surface rounded-xl">7. Antarctic Area</div>
+                        <div class="p-2.5 panel-surface rounded-xl">8. Wider Caribbean Region</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 10: NEW SEAFARERS ESSENTIALS ================= -->
+            <section id="sec-10" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 04 · Topic 11</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">New Seafarers Essentials (သင်္ဘောသား လူသစ်များ သိသင့်သည်များ)</h3>
+                </div>
+
+                <!-- Key Daily Rules Card -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90">
+                    <h4 class="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3.5">
+                        Golden Habits for New Joiners on Board
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">01. Ask Before Acting</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Never guess when unsure — always ask your senior officer or Bosun/AB.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(မသေချာပါက ကိုယ့်ဘာသာ မှန်းမလုပ်ဘဲ အထက်အရာရှိ သို့မဟုတ် အတွေ့အကြုံရှိသူကို မေးမြန်းပါ)</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">02. PPE &amp; Safety First</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Wear proper PPE (helmet, safety shoes, gloves, goggles) on deck at all times.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(ကုန်းပတ်ပေါ်တွင် PPE ဝတ်စုံ အပြည့်အစုံ ဝတ်ဆင်ပါ၊ ဘေးကင်းရေးကို ဦးစားပေးပါ)</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">03. Rest Hours &amp; Log</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Maintain honest Rest Hours records and get proper sleep before watchkeeping.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(အနားယူချိန် မှတ်တမ်းကို မှန်ကန်စွာ ဖြည့်သွင်းပြီး Watch မဝင်မီ အိပ်ရေးဝအောင် အနားယူပါ)</p>
+                        </div>
+                        <div class="p-4 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600">04. Respect &amp; Teamwork</div>
+                            <p class="text-base sm:text-lg font-semibold text-gray-900 mt-1 leading-snug">
+                                Be punctual, keep your cabin clean, and communicate politely with all crew.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1 myanmar-text">(အချိန်တိကျပါ၊ ကိုယ့်အခန်းကို သန့်ရှင်းထားပါ၊ သင်္ဘောသား အချင်းချင်း ယဉ်ကျေးစွာ ဆက်ဆံပါ)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Essential Terms & Documents for New Seafarers -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">Important Documents &amp; Terms to Know</div>
+
+                    <div class="divide-y divide-gray-100">
+                        <div class="py-3">
+                            <p class="text-base sm:text-lg font-semibold text-gray-900">Sign-On / Sign-Off &amp; SEA (Seafarers' Employment Agreement)</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                <strong>SEA:</strong> Your legal contract on board showing wages, contract duration, and terms. Always read and keep a copy.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">(သင်္ဘောတက်/ဆင်း လုပ်ငန်းစဉ်နှင့် ကိုယ့်လစာ၊ စာချုပ်ကာလ ဖော်ပြထားသော စာချုပ်ကို သေချာဖတ်ရှု သိမ်းဆည်းပါ)</p>
+                        </div>
+
+                        <div class="py-3">
+                            <p class="text-base sm:text-lg font-semibold text-gray-900">Familiarization &amp; Safety Induction</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                Done immediately upon joining: learn escape routes, muster station, fire/LSA gear locations, and emergency alarms.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-0.5 myanmar-text">(သင်္ဘောပေါ် စတက်ချိန်တွင် ထွက်ပေါက်လမ်းကြောင်း၊ စုရပ်နေရာ၊ မီးသတ်/အသက်ကယ် ပစ္စည်းထားရာနှင့် Alarm သံများကို အမြန်လေ့လာပါ)</p>
+                        </div>
+
+                        <div class="py-3">
+                            <p class="text-base sm:text-lg font-semibold text-gray-900">Common Marine Terms (သင်္ဘောပေါ်တွင် အသုံးများသော ဝေါဟာရများ)</p>
+                            <ul class="list-disc list-inside text-sm sm:text-base font-medium text-gray-800 space-y-1.5 mt-2">
+                                <li><strong>Forward / Bow:</strong> Front part of the ship <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(သင်္ဘောဦးပိုင်း)</span></li>
+                                <li><strong>Aft / Stern:</strong> Back part of the ship <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(သင်္ဘောပဲ့ပိုင်း)</span></li>
+                                <li><strong>Port (Left) &amp; Starboard (Right):</strong> Facing forward toward the bow <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(သင်္ဘောဦးဘက် မျက်နှာမူလျှင် ဘယ်ဘက် = Port၊ ညာဘက် = Starboard)</span></li>
+                                <li><strong>Bulkhead / Deck:</strong> Ship's wall / floor <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(သင်္ဘောနံရံ / ကြမ်းခင်း)</span></li>
+                                <li><strong>Watch / Relief:</strong> Duty shift / person taking over duty <span class="font-normal text-xs sm:text-sm text-gray-500 myanmar-text">(တာဝန်ကျချိန် / တာဝန်လွှဲပြောင်းယူသူ)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 11: SHIP PARTS, SIGNS, TOOLS, LIFEJACKET & SMOKE LIFEBUOY ================= -->
+            <section id="sec-11" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 04 · Topic 12</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Ship Parts, Signs, Non-Sparking Tools, Lifejacket &amp; Smoke Lifebuoy</h3>
+                </div>
+
+                <!-- 11.1 Whole Ship Parts & Terminology + SVG Diagram -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. Whole Ship Parts &amp; Terminology (သင်္ဘောတစ်စီးလုံး၏ အစိတ်အပိုင်း အခေါ်အဝေါ်များ)</div>
+
+                    <!-- SVG Diagram: Ship Profile & Key Parts -->
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 640 215" class="w-full h-auto max-h-56 mx-auto">
+                            <!-- Waterline -->
+                            <line x1="20" y1="145" x2="620" y2="145" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+                            <text x="595" y="160" font-size="10" font-weight="600" fill="#1d4ed8" text-anchor="end">WATERLINE (Draft)</text>
+
+                            <!-- Hull -->
+                            <path d="M90,115 L540,115 L585,145 L555,172 L115,172 L90,145 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+
+                            <!-- Forecastle (Bow) -->
+                            <path d="M490,115 L540,115 L568,133 L490,133 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+                            <circle cx="522" cy="112" r="4.5" fill="#1e3a8a"/>
+                            <text x="528" y="98" font-size="10" font-weight="700" fill="#111827" text-anchor="middle">BOW / FORECASTLE</text>
+                            <text x="528" y="86" font-size="9" fill="#4b5563" text-anchor="middle">(ဦးပိုင်း / ကျောက်စက်ခန်း)</text>
+
+                            <!-- Cargo Holds & Hatch Covers -->
+                            <rect x="255" y="109" width="65" height="6" fill="#2563eb"/>
+                            <rect x="340" y="109" width="65" height="6" fill="#2563eb"/>
+                            <rect x="420" y="109" width="55" height="6" fill="#2563eb"/>
+                            <text x="360" y="98" font-size="10" font-weight="700" fill="#111827" text-anchor="middle">CARGO HOLDS &amp; HATCH COVERS</text>
+                            <text x="360" y="86" font-size="9" fill="#4b5563" text-anchor="middle">(ကုန်ခန်းနှင့် ကုန်ပေါက်ဖုံးများ)</text>
+
+                            <!-- Superstructure / Accommodation & Bridge -->
+                            <rect x="130" y="65" width="95" height="50" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+                            <rect x="142" y="47" width="75" height="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+                            <text x="180" y="38" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">BRIDGE (ပဲ့ခန်း)</text>
+                            <text x="178" y="84" font-size="9" font-weight="600" fill="#111827" text-anchor="middle">ACCOMMODATION</text>
+                            <text x="178" y="96" font-size="8.5" fill="#4b5563" text-anchor="middle">(နေထိုင်ခန်းများ)</text>
+
+                            <!-- Funnel (Exhaust) -->
+                            <path d="M115,65 L122,42 L134,42 L138,65 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/>
+                            <text x="115" y="34" font-size="9" font-weight="600" fill="#1e3a8a" text-anchor="middle">FUNNEL</text>
+
+                            <!-- Stern, Rudder & Propeller -->
+                            <path d="M115,172 L95,188 L112,188 L125,172 Z" fill="#1e3a8a"/>
+                            <circle cx="132" cy="180" r="9" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+                            <text x="115" y="203" font-size="9.5" font-weight="700" fill="#111827" text-anchor="middle">STERN / RUDDER / PROPELLER</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-gray-900">Hull, Keel, Freeboard &amp; Draft</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                <strong>Hull:</strong> Main body of the ship. <strong>Keel:</strong> Bottom backbone. <strong>Freeboard:</strong> Waterline to main deck. <strong>Draft:</strong> Keel to waterline.
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1 myanmar-text">(ကိုယ်ထည်၊ ဝမ်းဗိုက်အောက်ခြေ၊ ရေမျက်နှာပြင်မှ ကုန်းပတ်အမြင့်၊ ရေအောက်နစ်မြုပ်အနက်)</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-gray-900">Bow, Stern, Midship &amp; Quarterdeck</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                <strong>Bow / Forecastle:</strong> Front area. <strong>Stern / Poop deck:</strong> Rear area. <strong>Midship:</strong> Middle of ship. <strong>Bulwark:</strong> Raised edge along deck side.
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1 myanmar-text">(သင်္ဘောဦးပိုင်း၊ ပဲ့ပိုင်း၊ အလယ်ပိုင်း၊ ကုန်းပတ်ဘေးကာရံနံရံ)</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-gray-900">Bridge, Wheelhouse &amp; Accommodation</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                <strong>Bridge / Wheelhouse:</strong> Navigation &amp; steering control center. <strong>Accommodation / Superstructure:</strong> Cabins, messroom, galley, offices above main deck.
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1 myanmar-text">(ရေကြောင်းပြ ပဲ့ခန်းနှင့် သင်္ဘောသား နေထိုင်/စားသောက်ခန်း အဆောက်အအုံ)</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-gray-900">Machinery, Rudder, Propeller &amp; Deck Gear</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                <strong>Engine Room &amp; Funnel:</strong> Main engine &amp; exhaust. <strong>Rudder &amp; Propeller:</strong> Steering &amp; propulsion. <strong>Windlass / Winch / Bollard / Fairlead:</strong> Anchor &amp; mooring gear.
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1 myanmar-text">(စက်ခန်းနှင့် မီးခိုးခေါင်းတိုင်၊ ပဲ့ပြားနှင့် ပန်ကာ၊ ကျောက်ချ/ကြိုးကိုင် ကိရိယာများ)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11.2 ISM Safety Signs & Colors + SVG Diagram -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. ISM / IMO Safety Signs &amp; Colors (ဘေးကင်းရေး ဆိုင်းဘုတ်များနှင့် အရောင်များ)</div>
+
+                    <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                        Safety signs on board follow IMO / ISO color &amp; shape standards so crew understand hazards instantly without language barriers.
+                    </p>
+
+                    <!-- SVG Diagram: 4 Standard Sign Shapes & Colors -->
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 640 150" class="w-full h-auto max-h-40 mx-auto">
+                            <!-- 1. Mandatory: Blue Circle -->
+                            <g transform="translate(80, 72)">
+                                <circle cx="0" cy="0" r="34" fill="#2563eb"/>
+                                <circle cx="0" cy="-6" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                <path d="M-14,14 C-10,5 10,5 14,14" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                <text x="0" y="52" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">MANDATORY</text>
+                                <text x="0" y="65" font-size="9" fill="#4b5563" text-anchor="middle">Blue Circle (လိုက်နာရန်)</text>
+                            </g>
+
+                            <!-- 2. Warning: Yellow/Amber Triangle -->
+                            <g transform="translate(240, 72)">
+                                <polygon points="0,-36 38,28 -38,28" fill="#fef08a" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                                <polygon points="0,-16 8,0 0,16 -8,0" fill="#111827"/>
+                                <text x="0" y="52" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">WARNING</text>
+                                <text x="0" y="65" font-size="9" fill="#4b5563" text-anchor="middle">Yellow Triangle (သတိပေး)</text>
+                            </g>
+
+                            <!-- 3. Prohibition: Red Circle with Slash -->
+                            <g transform="translate(400, 72)">
+                                <circle cx="0" cy="0" r="32" fill="#ffffff" stroke="#dc2626" stroke-width="6"/>
+                                <line x1="-22" y1="-22" x2="22" y2="22" stroke="#dc2626" stroke-width="6"/>
+                                <text x="0" y="52" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PROHIBITION</text>
+                                <text x="0" y="65" font-size="9" fill="#4b5563" text-anchor="middle">Red Slash (တားမြစ်ချက်)</text>
+                            </g>
+
+                            <!-- 4. Safe Condition / Escape: Green Rectangle/Square -->
+                            <g transform="translate(555, 72)">
+                                <rect x="-32" y="-32" width="64" height="64" rx="6" fill="#16a34a"/>
+                                <path d="M-16,4 L4,4 L4,-6 L18,8 L4,22 L4,12 L-16,12 Z" fill="#ffffff"/>
+                                <text x="0" y="52" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">SAFE / ESCAPE</text>
+                                <text x="0" y="65" font-size="9" fill="#4b5563" text-anchor="middle">Green (ဘေးကင်း/ထွက်ပေါက်)</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-blue-700">Blue Circle — Mandatory (မဖြစ်မနေ လိုက်နာရန်)</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">Action required: Wear PPE, eye protection, ear protection, keep door shut.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-gray-900">Yellow Triangle — Warning (အန္တရာယ် သတိပေးချက်)</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">Hazard ahead: Slippery deck, hot surface, overhead load, enclosed space, high voltage.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-red-700">Red Circle/Slash — Prohibition (တားမြစ်ချက်)</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">Do NOT do: No smoking, no naked flame, no entry, do not touch.</p>
+                            <p class="text-xs text-gray-500 mt-1">(မှတ်ချက် - မီးသတ်ကိရိယာ / FFA ညွှန်ပြဆိုင်းဘုတ်များတွင်လည်း အနီရောင်အသုံးပြုလေ့ရှိသည်)</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-semibold text-green-700">Green Square/Rect — Safe Condition / Escape</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">Emergency escape route, muster station, first aid, eyewash/safety shower.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11.3 Non-Sparking ("Negative") Tools Usage -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-3">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">03. Non-Sparking ("Negative" / Spark-Free) Tools Usage</div>
+                    <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                        Made from alloys like <span class="text-blue-700">Aluminum Bronze</span> or <span class="text-blue-700">Beryllium Copper</span> so they do not produce incendiary sparks when struck against steel or rock.
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-500 myanmar-text">(သံမဏိ သို့မဟုတ် ကျောက်နှင့် ထိခိုက်မိလျှင် မီးပွားမထွက်စေရန် အထူးသတ္တုစပ်ဖြင့် ပြုလုပ်ထားသော ကိရိယာများ — သင်္ဘောပေါ်တွင် အလွယ်ခေါ်ဝေါ်သည့် Non-sparking / Spark-free tools များဖြစ်သည်)</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 uppercase mb-1">When &amp; Where to Use</div>
+                            <ul class="list-disc list-inside space-y-1 text-gray-800 font-medium">
+                                <li>Oil tankers, chemical tankers, gas carriers, and hazardous cargo holds</li>
+                                <li>Areas with flammable vapors, fuel/oil spills, or SOPEP clean-up</li>
+                                <li>Opening tank lids, chipping/scraping near gas/oil lines</li>
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 uppercase mb-1">Safe Usage Rules</div>
+                            <ul class="list-disc list-inside space-y-1 text-gray-800 font-medium">
+                                <li>Keep tools clean and free of oil/grease or embedded steel grit</li>
+                                <li>Inspect handles and heads before use; never strike two non-sparking hammers together</li>
+                                <li>Still follow Hot Work / PTW &amp; gas-free checks where required</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11.4 Lifejacket Usage & Attachments + SVG Diagram -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">04. Lifejacket Usage &amp; Attached Items (Lifejacket အသုံးပြုပုံနှင့် ပါဝင်ပစ္စည်းများ)</div>
+
+                    <!-- SVG Diagram: Lifejacket Features -->
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 600 155" class="w-full h-auto max-h-40 mx-auto">
+                            <!-- Lifejacket Vest Outline -->
+                            <path d="M235,28 L275,28 L285,55 L285,125 L215,125 L215,55 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M235,28 L250,62 L265,28" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+
+                            <!-- Self-igniting Light -->
+                            <rect x="256" y="34" width="14" height="10" rx="2" fill="#2563eb"/>
+                            <line x1="270" y1="39" x2="365" y2="39" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="372" y="43" font-size="11" font-weight="700" fill="#111827">Self-Igniting Light (အလိုအလျောက် လင်းမီး)</text>
+
+                            <!-- Whistle -->
+                            <circle cx="232" cy="68" r="5" fill="#1d4ed8"/>
+                            <line x1="232" y1="68" x2="365" y2="68" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="372" y="72" font-size="11" font-weight="700" fill="#111827">Whistle on Lanyard (သတိပေး ဝီစီ)</text>
+
+                            <!-- Retro-reflective Tape -->
+                            <rect x="220" y="88" width="60" height="8" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1"/>
+                            <line x1="280" y1="92" x2="365" y2="92" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="372" y="96" font-size="11" font-weight="700" fill="#111827">Retro-Reflective Tape (အလင်းပြန်ပြား)</text>
+
+                            <!-- Buckles / Straps & Buddy Line -->
+                            <line x1="215" y1="112" x2="285" y2="112" stroke="#111827" stroke-width="2.5"/>
+                            <line x1="215" y1="112" x2="130" y2="122" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+                            <text x="124" y="126" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="end">Buckles &amp; Buddy Line</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 uppercase mb-1">What Comes With a Lifejacket?</div>
+                            <ul class="list-disc list-inside space-y-1 text-gray-800 font-medium">
+                                <li><strong>Self-igniting light:</strong> Turns on automatically in water (or via switch/battery).</li>
+                                <li><strong>Whistle:</strong> Attached on a cord to attract attention.</li>
+                                <li><strong>Retro-reflective tape:</strong> Helps searchlights spot you at night.</li>
+                                <li><strong>Straps, buckles, collar &amp; lifting/buddy loop:</strong> Keeps head above water &amp; aids rescue.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 uppercase mb-1">How to Put On &amp; Use Safely</div>
+                            <ol class="list-decimal list-inside space-y-1 text-gray-800 font-medium">
+                                <li>Put head through collar/opening (or wear like a vest) with foam/buoyancy in front.</li>
+                                <li>Fasten all waist/chest/crotch straps and tighten snugly so it cannot ride up.</li>
+                                <li>Do not jump from excessive height without holding the lifejacket down with one hand and covering nose/mouth with the other.</li>
+                                <li>Keep whistle &amp; light ready; link up with buddy line in water.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11.5 Smoke & Light Lifebuoy (MOB Marker) + SVG Diagram -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">05. Smoke &amp; Light Lifebuoy (Man Overboard Marker)</div>
+
+                    <!-- SVG Diagram: Bridge Wing Lifebuoy + Smoke & Light Signal -->
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 600 155" class="w-full h-auto max-h-40 mx-auto">
+                            <!-- Bridge Wing Release Mechanism -->
+                            <rect x="35" y="30" width="155" height="95" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+                            <text x="112" y="50" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">BRIDGE WING UNIT</text>
+                            <circle cx="95" cy="82" r="18" fill="none" stroke="#2563eb" stroke-width="5"/>
+                            <rect x="128" y="64" width="18" height="36" rx="3" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+                            <text x="112" y="116" font-size="9" fill="#4b5563" text-anchor="middle">Quick-Release Lifebuoy + Marker</text>
+
+                            <!-- Arrow to Water -->
+                            <path d="M198,78 L255,78" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+                            <defs>
+                                <marker id="arrowBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                                    <polygon points="0,0 7,3.5 0,7" fill="#2563eb"/>
+                                </marker>
+                            </defs>
+                            <text x="226" y="70" font-size="9.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">DROP</text>
+
+                            <!-- Floating in Water -->
+                            <path d="M270,118 Q355,112 440,118 T580,118 L580,145 L270,145 Z" fill="#dbeafe"/>
+                            <line x1="270" y1="118" x2="580" y2="118" stroke="#2563eb" stroke-width="1.5"/>
+
+                            <!-- Floating Lifebuoy -->
+                            <ellipse cx="340" cy="118" rx="24" ry="7" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+                            <text x="340" y="136" font-size="9.5" font-weight="600" fill="#111827" text-anchor="middle">Lifebuoy</text>
+
+                            <!-- Smoke & Self-Igniting Light Buoyant Signal -->
+                            <rect x="445" y="96" width="20" height="24" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+                            <!-- Light Flash -->
+                            <circle cx="455" cy="90" r="6" fill="#fef08a" stroke="#2563eb" stroke-width="1.5"/>
+                            <!-- Orange Smoke Plume -->
+                            <path d="M455,84 C442,65 450,45 470,42 C480,24 512,24 520,44 C538,48 536,70 515,74 C500,82 472,82 455,84 Z" fill="#f97316" fill-opacity="0.28" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2"/>
+                            <text x="495" y="54" font-size="10" font-weight="700" fill="#c2410c" text-anchor="middle">SMOKE (~15 min)</text>
+                            <text x="495" y="67" font-size="9.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">+ LIGHT (&ge;2h)</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 uppercase mb-1">Purpose &amp; How It Works</div>
+                            <p class="text-gray-800 font-medium leading-snug">
+                                Mounted on both <strong>bridge wings</strong> with a lifebuoy. When a person falls overboard (MOB), it is released immediately and activates automatically upon hitting the water.
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1.5 myanmar-text">(ရေထဲကျသူ ရှိပါက Bridge wing မှ ချက်ချင်းချပေးရပြီး ရေထဲကျသည်နှင့် မီးခိုးနှင့် မီးအလင်းရောင် အလိုအလျောက် ထွက်လာစေရန် သုံးသည်)</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <div class="text-xs font-semibold text-blue-600 uppercase mb-1">Key SOLAS Performance Points</div>
+                            <ul class="list-disc list-inside space-y-1 text-gray-800 font-medium">
+                                <li>Emits high-visibility <strong>orange smoke</strong> for at least <strong>15 minutes</strong> (daytime visual reference).</li>
+                                <li>Emits <strong>self-igniting light</strong> for at least <strong>2 hours</strong> (nighttime visual reference).</li>
+                                <li>Helps the officer on watch and rescue boat locate the MOB position and wind drift.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 12: SIGNAL FLAGS & SOUND/LIGHT SIGNALS ================= -->
+            <section id="sec-12" class="content-section hidden fade-in space-y-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Category 03 · Topic 10</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-0.5">Signal Flags &amp; Sound/Light Signals (အလံများနှင့် အချက်ပြမှုများ)</h3>
+                </div>
+
+                <!-- 12.1 Key ICS Signal Flags + SVG Diagram -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. Common ICS Signal Flags (အင်တာဗျူးတွင် အမေးများသော အချက်ပြအလံများ)</div>
+
+                    <p class="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                        Single-letter flags from the <span class="text-blue-700">ICS (International Code of Signals)</span> have urgent, specific meanings on board ships.
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-500 myanmar-text">(နိုင်ငံတကာ အချက်ပြအလံများတွင် အက္ခရာတစ်လုံးတည်းဖြင့် အရေးကြီး အဓိပ္ပာယ်ရှိသော အလံများကို အင်တာဗျူးတွင် မေးလေ့ရှိသည်)</p>
+
+                    <!-- SVG Diagram: Key Single-Letter Flags (A, B, G, H, O, P, Q) -->
+                    <div class="panel-surface rounded-xl p-4 overflow-hidden">
+                        <svg viewBox="0 0 640 165" class="w-full h-auto max-h-44 mx-auto">
+                            <!-- Flag A (Alpha): White & Blue Swallowtail -->
+                            <g transform="translate(22, 18)">
+                                <polygon points="0,0 74,0 74,48 0,48" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+                                <polygon points="34,0 74,0 74,48 34,48 52,24" fill="#2563eb"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">A — Alpha</text>
+                                <text x="37" y="77" font-size="8.5" fill="#1d4ed8" text-anchor="middle">Diver Down</text>
+                            </g>
+
+                            <!-- Flag B (Bravo): Red Swallowtail -->
+                            <g transform="translate(110, 18)">
+                                <polygon points="0,0 74,0 56,24 74,48 0,48" fill="#dc2626"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">B — Bravo</text>
+                                <text x="37" y="77" font-size="8.5" fill="#b91c1c" text-anchor="middle">Dangerous Cargo</text>
+                            </g>
+
+                            <!-- Flag G (Golf): Yellow & Blue Vertical Stripes -->
+                            <g transform="translate(198, 18)">
+                                <rect x="0" y="0" width="12.3" height="48" fill="#facc15"/>
+                                <rect x="12.3" y="0" width="12.3" height="48" fill="#2563eb"/>
+                                <rect x="24.6" y="0" width="12.3" height="48" fill="#facc15"/>
+                                <rect x="36.9" y="0" width="12.3" height="48" fill="#2563eb"/>
+                                <rect x="49.2" y="0" width="12.3" height="48" fill="#facc15"/>
+                                <rect x="61.5" y="0" width="12.5" height="48" fill="#2563eb"/>
+                                <rect x="0" y="0" width="74" height="48" fill="none" stroke="#9ca3af" stroke-width="0.8"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">G — Golf</text>
+                                <text x="37" y="77" font-size="8.5" fill="#4b5563" text-anchor="middle">I Need a Pilot</text>
+                            </g>
+
+                            <!-- Flag H (Hotel): White & Red Vertical -->
+                            <g transform="translate(286, 18)">
+                                <rect x="0" y="0" width="37" height="48" fill="#ffffff" stroke="#9ca3af" stroke-width="0.8"/>
+                                <rect x="37" y="0" width="37" height="48" fill="#dc2626"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">H — Hotel</text>
+                                <text x="37" y="77" font-size="8.5" fill="#4b5563" text-anchor="middle">Pilot on Board</text>
+                            </g>
+
+                            <!-- Flag O (Oscar): Red & Yellow Diagonal -->
+                            <g transform="translate(374, 18)">
+                                <polygon points="0,0 74,0 0,48" fill="#dc2626"/>
+                                <polygon points="74,0 74,48 0,48" fill="#facc15"/>
+                                <rect x="0" y="0" width="74" height="48" fill="none" stroke="#9ca3af" stroke-width="0.8"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">O — Oscar</text>
+                                <text x="37" y="77" font-size="8.5" fill="#1d4ed8" text-anchor="middle">Man Overboard</text>
+                            </g>
+
+                            <!-- Flag P (Blue Peter): Blue with White Center -->
+                            <g transform="translate(462, 18)">
+                                <rect x="0" y="0" width="74" height="48" fill="#2563eb"/>
+                                <rect x="22" y="12" width="30" height="24" fill="#ffffff"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">P — Papa</text>
+                                <text x="37" y="77" font-size="8.5" fill="#4b5563" text-anchor="middle">All Sail / Depart</text>
+                            </g>
+
+                            <!-- Flag Q (Quebec): Solid Yellow -->
+                            <g transform="translate(550, 18)">
+                                <rect x="0" y="0" width="74" height="48" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+                                <text x="37" y="64" font-size="10.5" font-weight="700" fill="#111827" text-anchor="middle">Q — Quebec</text>
+                                <text x="37" y="77" font-size="8.5" fill="#4b5563" text-anchor="middle">Healthy / Free Pratique</text>
+                            </g>
+
+                            <!-- Bottom Note Bar -->
+                            <rect x="22" y="110" width="602" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+                            <text x="323" y="132" font-size="10" font-weight="600" fill="#1e3a8a" text-anchor="middle">
+                                Tip: Remember A = Diver, B = Dangerous Cargo, G = Need Pilot, H = Pilot On Board, O = Man Overboard, P = Sailing, Q = Quarantine OK
+                            </text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-bold text-gray-900">A (Alpha) — Diver Down</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Keep well clear at slow speed. <span class="text-gray-400 myanmar-text">(ရေငုပ်သမား ဆင်းနေသည်)</span></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-bold text-gray-900">B (Bravo) — Dangerous Cargo</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Loading, discharging, or carrying dangerous goods. <span class="text-gray-400 myanmar-text">(အန္တရာယ်ရှိ ကုန်တင်/ချ)</span></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-bold text-gray-900">G (Golf) — I Require a Pilot</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">When fishing in close proximity: hauling nets. <span class="text-gray-400 myanmar-text">(Pilot လိုအပ်သည်)</span></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-bold text-gray-900">H (Hotel) — I Have a Pilot on Board</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Pilot is already embarked on the ship. <span class="text-gray-400 myanmar-text">(Pilot သင်္ဘောပေါ် ရောက်နေပြီ)</span></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-bold text-gray-900">O (Oscar) — Man Overboard</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Person fallen overboard; alert other vessels. <span class="text-gray-400 myanmar-text">(လူရေထဲကျခြင်း)</span></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl panel-surface">
+                            <p class="font-bold text-gray-900">P (Papa / Blue Peter) &amp; Q (Quebec)</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5"><strong>P:</strong> All personnel report on board; ship about to sail. <strong>Q:</strong> Vessel is healthy; request free pratique (port clearance).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12.2 Sound Signals (COLREGs Whistle) & Light Signals -->
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. Whistle / Sound Signals &amp; Light Signals (ခရာသံနှင့် မီးအချက်ပြမှုများ)</div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+                        <div class="p-4 rounded-xl panel-surface space-y-2.5">
+                            <div class="text-xs font-semibold text-blue-600 uppercase">Maneuvering Whistle Signals (In Sight)</div>
+                            <p class="font-semibold text-gray-900">1 Short Blast <span class="font-normal text-gray-600">(~1 sec): I am altering my course to <strong class="text-blue-700">Starboard</strong> (ညာဘက်ကွေ့မည်)</span></p>
+                            <p class="font-semibold text-gray-900">2 Short Blasts: <span class="font-normal text-gray-600">I am altering my course to <strong class="text-blue-700">Port</strong> (ဘယ်ဘက်ကွေ့မည်)</span></p>
+                            <p class="font-semibold text-gray-900">3 Short Blasts: <span class="font-normal text-gray-600">I am operating <strong class="text-blue-700">astern propulsion</strong> (နောက်ပြန်ဆုတ်နေသည်)</span></p>
+                            <p class="font-semibold text-gray-900">5+ Short &amp; Rapid Blasts: <span class="font-normal text-blue-700">Doubt / Danger signal (အန္တရာယ် / နားမလည်သည့် အချက်ပြသံ)</span></p>
+                        </div>
+
+                        <div class="p-4 rounded-xl panel-surface space-y-2.5">
+                            <div class="text-xs font-semibold text-blue-600 uppercase">Restricted Visibility &amp; Light Signals</div>
+                            <p class="font-semibold text-gray-900">Power-driven vessel making way in fog: <span class="font-normal text-gray-600"><strong class="text-blue-700">1 prolonged blast</strong> (4–6 sec) at intervals of not more than <strong class="text-gray-900">2 minutes</strong>.</span></p>
+                            <p class="font-semibold text-gray-900">Vessel stopped (not making way) in fog: <span class="font-normal text-gray-600"><strong class="text-blue-700">2 prolonged blasts</strong> in succession (~2 sec apart) every &le; 2 min.</span></p>
+                            <p class="font-semibold text-gray-900">Aldis Lamp / Signaling Light: <span class="font-normal text-gray-600">Directional flashing white light (Morse code / daytime or night visual signaling between ships).</span></p>
+                            <p class="font-semibold text-gray-900">Distress Signal (SOLAS / COLREGs): <span class="font-normal text-gray-600">Red flares/rockets, continuous sounding of fog-signal apparatus, or SOS.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="sec-13" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. STCW Basic Safety Training (သင်တန်းအခြေခံ လေးခု)</div>
+                    <p class="myanmar-text text-gray-600 text-sm sm:text-base">STCW (Standards of Training, Certification and Watchkeeping) ၁၉၇၈ ကို ၂၀၁၀ Manila Amendments အထိ ပြင်ဆင်ထားပြီး သဘော်သားအားလုံး ပထမဆုံး ယူရမည့် Basic Safety Training (STCW Reg. VI/1) တွင် အောက်ပါ ၄ ခု ပါဝင်သည်။</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+<div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Basic Safety Training (A-VI/1)</div><p class="font-semibold text-gray-900">PST: <span class="font-normal text-gray-600">Personal Survival Techniques – lifejacket, immersion suit, life raft, abandon ship (သင်္ဘောစွန့်ခွာခြင်း)</span></p><p class="font-semibold text-gray-900">FPFF: <span class="font-normal text-gray-600">Fire Prevention &amp; Fire Fighting – fire triangle, extinguisher, BA ဝတ်ဆင်ခြင်း</span></p><p class="font-semibold text-gray-900">EFA: <span class="font-normal text-gray-600">Elementary First Aid – CPR, သွေးထွက်ခြင်း၊ ဒဏ်ရာ ကုသခြင်း</span></p><p class="font-semibold text-gray-900">PSSR: <span class="font-normal text-gray-600">Personal Safety &amp; Social Responsibilities – ဘေးကင်းစွာ အလုပ်လုပ်ခြင်း၊ အပြန်အလှန် လေးစားခြင်း</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Related Certificates</div><p class="font-semibold text-gray-900">Seafarer ID / CDC: <span class="font-normal text-gray-600">ကိုယ်ရေးကိုယ်တာ မှတ်တမ်းနှင့် ဆိုင်ရာ စာအုပ်</span></p><p class="font-semibold text-gray-900">Medical Certificate: <span class="font-normal text-gray-600">ကျန်းမာရေး စစ်ဆေးခြင်း – သက်တမ်းရှိရမည်</span></p><p class="font-semibold text-gray-900">Refresher: <span class="font-normal text-gray-600">PST/FPFF အချို့ကို ၅ နှစ်တစ်ကြိမ် ပြန်လည်လေ့ကျင့်ရသည်</span></p><p class="font-semibold text-gray-900">Rating Forming Part of a Watch: <span class="font-normal text-gray-600">Deck Rating တာဝန်ကျသူများအတွက် STCW II/4 အရ ဆက်လက်လိုအပ်သည်</span></p></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. Hours of Rest (အနားယူချိန်) – STCW A-VIII/1 &amp; MLC 2006</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+<div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Minimum Rest Hours</div><p class="font-semibold text-gray-900">၂၄ နာရီအတွင်း: <span class="font-normal text-gray-600">အနည်းဆုံး <strong>10 နာရီ</strong></span></p><p class="font-semibold text-gray-900">၇ ရက်အတွင်း: <span class="font-normal text-gray-600">အနည်းဆုံး <strong>77 နာရီ</strong></span></p><p class="font-semibold text-gray-900">ခွဲယူခြင်း: <span class="font-normal text-gray-600">အပိုင်း ၂ ပိုင်းထက် မပိုရ၊ တစ်ပိုင်းသည် အနည်းဆုံး 6 နာရီ ရှိရမည်</span></p><p class="font-semibold text-gray-900">အရေးပေါ်: <span class="font-normal text-gray-600">Drill/ အရေးပေါ် အခြေအနေတွင် ခြွင်းချက်ပေးနိုင်သော်လည်း မှတ်တမ်းတင်ရမည်</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Why It Matters</div><p class="font-semibold text-gray-900">ပင်ပန်းနွမ်းနယ်မှု: <span class="font-normal text-gray-600">Fatigue ကြောင့် မတော်တဆမှု များသည်</span></p><p class="font-semibold text-gray-900">မှတ်တမ်း: <span class="font-normal text-gray-600">Rest hours record ကို မှန်ကန်စွာ ဖြည့်ပြီး ရေကြောင်းအာဏာပိုင်/ Port State Control စစ်ဆေးနိုင်သည်</span></p><p class="font-semibold text-gray-900">တိုင်ကြားခွင့်: <span class="font-normal text-gray-600">လုံလောက်သော အနားမရပါက Master/ Company သို့ အကြောင်းကြားပါ</span></p></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4">
+                    <div class="text-xs font-medium uppercase tracking-wider text-blue-600">03. Enclosed Space Entry (ပိတ်ထားသော နေရာ ဝင်ရောက်ခြင်း)</div>
+                    <p class="myanmar-text text-gray-600 text-sm sm:text-base">Tank, cargo hold, void space၊ cofferdam၊ pump room စသည်တို့တွင် အောက်ဆီဂျင် ချို့တဲ့ခြင်း သို့မဟုတ် အဆိပ်ငွေ့ ရှိနိုင်သဖြင့် အသက်အန္တရာယ် အလွန်ကြီးသည်။ <strong>မစစ်ဆေးဘဲ မဝင်ရ။</strong></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+<div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">ဝင်ခွင့်မပြုမီ</div><p class="font-semibold text-gray-900">Permit to Work: <span class="font-normal text-gray-600">ခွင့်ပြုစာ ရယူ၊ တာဝန်ရှိသူ လက်မှတ်ထိုး</span></p><p class="font-semibold text-gray-900">Ventilation: <span class="font-normal text-gray-600">လေဝင်လေထွက် ကောင်းစွာ ပြုလုပ်</span></p><p class="font-semibold text-gray-900">Gas Test: <span class="font-normal text-gray-600">Oxygen <strong>20.9%</strong> by volume၊ flammable gas 1% LEL အောက်၊ toxic gas သတ်မှတ်ကန့်သတ်ချက်အောက်</span></p><p class="font-semibold text-gray-900">Rescue Plan: <span class="font-normal text-gray-600">ကယ်ဆယ်ရေး ကိရိယာ အဆင်သင့်ထားပြီး ကြိုတင်စီစဉ်</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">ဝင်နေစဉ်</div><p class="font-semibold text-gray-900">Attendant: <span class="font-normal text-gray-600">ဝင်ပေါက်တွင် လူတစ်ဦး အမြဲစောင့်ကြည့်ပြီး ဆက်သွယ်ရေး ရှိရမည်</span></p><p class="font-semibold text-gray-900">PPE: <span class="font-normal text-gray-600">Helmet, gas meter, ဘေးကင်းလုံခြုံသော အလင်းရောင်</span></p><p class="font-semibold text-gray-900">မဝင်ကယ်ရ: <span class="font-normal text-gray-600">ကယ်ဆယ်သူသည် ကိုယ်တိုင် မစစ်ဆေးဘဲ ဝင်မကယ်ရ၊ ကူညီရေးအဖွဲ့ကို ခေါ်ပါ</span></p><p class="font-semibold text-gray-900">Alarm: <span class="font-normal text-gray-600">အရေးပေါ်ဖြစ်ပါက သင်္ဘောအသံပေး alarm နှင့် Master/ Bridge သို့ ချက်ချင်း အကြောင်းကြား</span></p></div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="sec-14" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">Role · Deck Cadet (ကပ်ဒက်)</div><p class="myanmar-text text-gray-600 text-sm sm:text-base mt-2">Deck Cadet သည် အနာဂတ် Officer of the Watch (OOW) ဖြစ်ရန် သင်္ဘောပေါ်တွင် လေ့ကျင့်သင်ယူသူ ဖြစ်သည်။ လိုအပ်ချက် အတိအကျ (ရက်လ၊ စာမေးပွဲ) သည် နိုင်ငံ၊ ကုမ္ပဏီ၊ သင်တန်းကျောင်းအလိုက် ကွာနိုင်သဖြင့် မိမိ၏ အာဏာပိုင်/ကုမ္ပဏီ စည်းမျဉ်းကို အတည်ပြုပါ။</p></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. နေ့စဉ် တာဝန်များ</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Bridge &amp; Deck</div><p class="font-semibold text-gray-900">Bridge Watch: <span class="font-normal text-gray-600">OOW နှင့်အတူ lookout၊ log ရေး၊ position plot လေ့လာ</span></p><p class="font-semibold text-gray-900">Chart Corrections: <span class="font-normal text-gray-600">Notices to Mariners ဖြင့် chart/publication ပြင်ဆင်</span></p><p class="font-semibold text-gray-900">Safety Rounds: <span class="font-normal text-gray-600">Fire/LSA ကိရိယာ စစ်ဆေးခြင်း၊ မှတ်တမ်းတင်</span></p><p class="font-semibold text-gray-900">Mooring/Anchoring: <span class="font-normal text-gray-600">Station တွင် အရာရှိ၏ ညွှန်ကြားချက်အတိုင်း လုပ်</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">သင်ယူရမည့် အရာများ</div><p class="font-semibold text-gray-900">Passage Planning: <span class="font-normal text-gray-600">Appraisal → Planning → Execution → Monitoring</span></p><p class="font-semibold text-gray-900">COLREGs: <span class="font-normal text-gray-600">မီး၊ ပုံသဏ္ဍာန်၊ အသံ၊ Rule 5–19</span></p><p class="font-semibold text-gray-900">ECDIS &amp; GMDSS: <span class="font-normal text-gray-600">Chart/Radar/AIS ဖတ်တတ်ရန်၊ distress alert လုပ်နည်း</span></p><p class="font-semibold text-gray-900">Cargo &amp; Stability: <span class="font-normal text-gray-600">Cargo operation၊ ballast၊ stability အခြေခံ</span></p></div></div></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. လမ်းကြောင်းနှင့် စာရွက်စာတမ်း</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Career Path</div><p class="font-semibold text-gray-900">အဆင့်: <span class="font-normal text-gray-600">Cadet → 3rd Officer → 2nd Officer → Chief Officer → Master</span></p><p class="font-semibold text-gray-900">Certificate: <span class="font-normal text-gray-600">STCW II/1 (OOW) – အတည်ပြု sea service နှင့် စာမေးပွဲ</span></p><p class="font-semibold text-gray-900">Sea Service: <span class="font-normal text-gray-600">Approved service လိုအပ်ချက်သည် အာဏာပိုင်အလိုက် ကွာသည်</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Training Record Book</div><p class="font-semibold text-gray-900">TRB: <span class="font-normal text-gray-600">လုပ်ခဲ့သော task တိုင်းကို မှတ်ပြီး Master/Training Officer လက်မှတ်ထိုး</span></p><p class="font-semibold text-gray-900">အကြံ: <span class="font-normal text-gray-600">နေ့စဉ်ရေး၊ မေးခွန်းများ မှတ်ထား၊ safety ကို ဦးစားပေး</span></p><p class="font-semibold text-gray-900">Attitude: <span class="font-normal text-gray-600">စောစောရောက်၊ အမြဲ စာရေးမှတ်၊ မသိလျှင် မေး</span></p></div></div></div>
+            </section>
+
+            <section id="sec-15" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">Role · Deck Rating (OS / AB / Bosun)</div><p class="myanmar-text text-gray-600 text-sm sm:text-base mt-2">Deck Department ၏ လုပ်သားများ – Ordinary Seaman (OS)၊ Able Seafarer Deck (AB)၊ Bosun။ လိုအပ်ချက် အတိအကျ (ရက်လ၊ စာမေးပွဲ) သည် နိုင်ငံ၊ ကုမ္ပဏီ၊ သင်တန်းကျောင်းအလိုက် ကွာနိုင်သဖြင့် မိမိ၏ အာဏာပိုင်/ကုမ္ပဏီ စည်းမျဉ်းကို အတည်ပြုပါ။</p></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. Ranks &amp; Duties</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Ranks</div><p class="font-semibold text-gray-900">OS: <span class="font-normal text-gray-600">Ordinary Seaman – ထိန်းသိမ်း၊ ဆေးသုတ်၊ mooring ကူညီ</span></p><p class="font-semibold text-gray-900">AB: <span class="font-normal text-gray-600">Able Seafarer Deck (STCW II/5) – helm၊ lookout၊ mooring ဦးဆောင်</span></p><p class="font-semibold text-gray-900">Bosun: <span class="font-normal text-gray-600">Deck ratings ၏ ခေါင်းဆောင်၊ Chief Officer ထံ အစီရင်ခံ</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Daily Work</div><p class="font-semibold text-gray-900">Maintenance: <span class="font-normal text-gray-600">Chipping၊ painting၊ greasing၊ rust ထိန်း</span></p><p class="font-semibold text-gray-900">Gangway/Pilot Ladder: <span class="font-normal text-gray-600">Pilot ladder ကို SOLAS V/23 လိုအပ်ချက်အတိုင်း စနစ်တကျ ချ</span></p><p class="font-semibold text-gray-900">Safe Work: <span class="font-normal text-gray-600">PPE၊ permit၊ working aloft/overside စည်းမျဉ်း</span></p></div></div></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. Helm &amp; Lookout</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Helm Orders</div><p class="font-semibold text-gray-900">Port/Starboard ten: <span class="font-normal text-gray-600">Rudder ၁၀ ဒီဂရီ ဘယ်/ညာ</span></p><p class="font-semibold text-gray-900">Midships: <span class="font-normal text-gray-600">Rudder အလယ်သို့</span></p><p class="font-semibold text-gray-900">Steady / Steady as she goes: <span class="font-normal text-gray-600">လက်ရှိ heading ကို ကိုင်</span></p><p class="font-semibold text-gray-900">ပြန်ပြောရန်: <span class="font-normal text-gray-600">အမိန့်တိုင်းကို အသံထွက်ပြန်ပြောပြီး ပြီးမြောက်ကြောင်း အစီရင်ခံ</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Lookout Report</div><p class="font-semibold text-gray-900">ဘယ်မှာ: <span class="font-normal text-gray-600">Dead ahead / Starboard bow / Starboard beam / quarter စသဖြင့်</span></p><p class="font-semibold text-gray-900">ဘာ: <span class="font-normal text-gray-600">သင်္ဘော၊ မီး၊ buoy၊ ပစ္စည်းမျောလာ</span></p><p class="font-semibold text-gray-900">အမြဲ: <span class="font-normal text-gray-600">မြင်သမျှ OOW ကို ချက်ချင်းပြော၊ ကိုယ့်ဘာသာ မဆုံးဖြတ်နဲ့</span></p></div></div></div>
+            </section>
+
+            <section id="sec-16" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">Role · Engine Cadet</div><p class="myanmar-text text-gray-600 text-sm sm:text-base mt-2">Engine Cadet သည် အနာဂတ် Engineer Officer ဖြစ်ရန် စက်ခန်းတွင် သင်ယူရသူ ဖြစ်သည်။ လိုအပ်ချက် အတိအကျ (ရက်လ၊ စာမေးပွဲ) သည် နိုင်ငံ၊ ကုမ္ပဏီ၊ သင်တန်းကျောင်းအလိုက် ကွာနိုင်သဖြင့် မိမိ၏ အာဏာပိုင်/ကုမ္ပဏီ စည်းမျဉ်းကို အတည်ပြုပါ။</p></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. သင်ယူရမည့် စနစ်များ</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Machinery</div><p class="font-semibold text-gray-900">Main/Aux Engine: <span class="font-normal text-gray-600">Diesel engine အလုပ်လုပ်ပုံ၊ cooling၊ lubrication</span></p><p class="font-semibold text-gray-900">Fuel &amp; Lube: <span class="font-normal text-gray-600">Fuel oil purifier၊ filter၊ service tank</span></p><p class="font-semibold text-gray-900">Pumps &amp; Compressors: <span class="font-normal text-gray-600">Pump အမျိုးအစား၊ air compressor၊ starting air</span></p><p class="font-semibold text-gray-900">Steering Gear: <span class="font-normal text-gray-600">Hydraulic steering gear စစ်ဆေးမှု</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Environment</div><p class="font-semibold text-gray-900">OWS: <span class="font-normal text-gray-600">Oily Water Separator – MARPOL Annex I အရ 15 ppm အောက်သာ ထုတ်ခွင့်</span></p><p class="font-semibold text-gray-900">Sulphur: <span class="font-normal text-gray-600">Fuel sulphur ကန့်သတ်ချက် – ကမ္ဘာလုံး 0.50%၊ ECA တွင် 0.10%</span></p><p class="font-semibold text-gray-900">Sludge/Bilge: <span class="font-normal text-gray-600">မှတ်တမ်း (Oil Record Book) မှန်ကန်စွာ ရေး</span></p></div></div></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. လုံခြုံရေး</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Engine Room Safety</div><p class="font-semibold text-gray-900">LOTO: <span class="font-normal text-gray-600">Lock-out / Tag-out – ပြုပြင်မီ စွမ်းအင်ဖြတ်၊ လော့ခ်ချ</span></p><p class="font-semibold text-gray-900">Hearing &amp; Heat: <span class="font-normal text-gray-600">နားကာ၊ မီးခိုး/အပူ မျက်နှာပြင် ရှောင်</span></p><p class="font-semibold text-gray-900">Leak: <span class="font-normal text-gray-600">Oil/Fuel ယိုစိမ့်မှုသည် မီးအန္တရာယ် – ချက်ချင်း အစီရင်ခံ</span></p><p class="font-semibold text-gray-900">Alarm: <span class="font-normal text-gray-600">E/R alarm ကြားလျှင် Duty Engineer ကို အကြောင်းကြား</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Career Path</div><p class="font-semibold text-gray-900">အဆင့်: <span class="font-normal text-gray-600">Cadet → 4th Engineer → 3rd → 2nd → Chief Engineer</span></p><p class="font-semibold text-gray-900">Certificate: <span class="font-normal text-gray-600">STCW III/1 (OOW Engine)</span></p><p class="font-semibold text-gray-900">Watch: <span class="font-normal text-gray-600">Duty Engineer နှင့်အတူ round ပတ်၊ reading မှတ်</span></p></div></div></div>
+            </section>
+
+            <section id="sec-17" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">Role · Engine Rating (Oiler / Wiper / Fitter)</div><p class="myanmar-text text-gray-600 text-sm sm:text-base mt-2">စက်ခန်း လုပ်သားများ – Wiper၊ Oiler/Motorman၊ Fitter။ လိုအပ်ချက် အတိအကျ (ရက်လ၊ စာမေးပွဲ) သည် နိုင်ငံ၊ ကုမ္ပဏီ၊ သင်တန်းကျောင်းအလိုက် ကွာနိုင်သဖြင့် မိမိ၏ အာဏာပိုင်/ကုမ္ပဏီ စည်းမျဉ်းကို အတည်ပြုပါ။</p></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. တာဝန်များ</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Wiper &amp; Oiler</div><p class="font-semibold text-gray-900">Wiper: <span class="font-normal text-gray-600">စက်ခန်း သန့်ရှင်း၊ ပစ္စည်းကူ၊ ဆီစိမ့်မှု သုတ်</span></p><p class="font-semibold text-gray-900">Oiler/Motorman: <span class="font-normal text-gray-600">Engine round၊ temperature/pressure reading၊ lube oil ဖြည့်</span></p><p class="font-semibold text-gray-900">Watch: <span class="font-normal text-gray-600">STCW III/4 – Rating Forming Part of Engine Watch</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Fitter &amp; Others</div><p class="font-semibold text-gray-900">Fitter: <span class="font-normal text-gray-600">ဂဟေ၊ ခွာ၊ စက်ပြင် အလုပ်များ</span></p><p class="font-semibold text-gray-900">Report: <span class="font-normal text-gray-600">ပုံမှန်မဟုတ်သော အသံ၊ အပူ၊ ယို စသည်ကို Duty Engineer ထံ ချက်ချင်းပြော</span></p></div></div></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. လုံခြုံမှု</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Safe Practice</div><p class="font-semibold text-gray-900">PPE: <span class="font-normal text-gray-600">Boiler suit၊ safety shoes၊ ear protection၊ gloves</span></p><p class="font-semibold text-gray-900">Loose Clothing: <span class="font-normal text-gray-600">လှည့်နေသော စက်အနီး ကိုယ်ပေါ်ဝတ်စုံ ပွပွ မဝတ်ရ</span></p><p class="font-semibold text-gray-900">Housekeeping: <span class="font-normal text-gray-600">ကြမ်းပြင်ဆီ ချက်ချင်းသုတ် – ချော်လဲမှု၊ မီးဘေးကာကွယ်</span></p><p class="font-semibold text-gray-900">Hot Work: <span class="font-normal text-gray-600">Permit မရှိဘဲ ဂဟေ/ဖြတ် မလုပ်ရ</span></p></div></div></div>
+            </section>
+
+            <section id="sec-18" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">Role · Catering (Cook / Steward / Messman)</div><p class="myanmar-text text-gray-600 text-sm sm:text-base mt-2">Galley နှင့် accommodation တာဝန်ခံများ။ MLC 2006 အရ သင်္ဘောသားများအား လုံလောက်၍ အာဟာရရှိသော စားသောက်ဖွယ် အခမဲ့ ပေးရမည်။ လိုအပ်ချက် အတိအကျ (ရက်လ၊ စာမေးပွဲ) သည် နိုင်ငံ၊ ကုမ္ပဏီ၊ သင်တန်းကျောင်းအလိုက် ကွာနိုင်သဖြင့် မိမိ၏ အာဏာပိုင်/ကုမ္ပဏီ စည်းမျဉ်းကို အတည်ပြုပါ။</p></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. Food Safety</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Hygiene</div><p class="font-semibold text-gray-900">လက်ဆေး: <span class="font-normal text-gray-600">မစတင်မီ၊ ကုန်ကြမ်းကိုင်ပြီးနောက် ဆပ်ပြာဖြင့်</span></p><p class="font-semibold text-gray-900">အပူချိန်: <span class="font-normal text-gray-600">Fridge ≈ 5°C သို့မဟုတ် အောက်၊ Freezer ≈ −18°C၊ 5–60°C သည် bacteria ပွားသော Danger Zone</span></p><p class="font-semibold text-gray-900">ခွဲထား: <span class="font-normal text-gray-600">ကုန်ကြမ်း/ချက်ပြီး ခွဲသိမ်း၊ chopping board သီးခြား</span></p><p class="font-semibold text-gray-900">ဖျော်ဖြေ: <span class="font-normal text-gray-600">ကိုယ်ရေးသန့်ရှင်းမှု၊ နေမကောင်းလျှင် ချက်မလုပ်ရ</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Galley Safety</div><p class="font-semibold text-gray-900">Grease Fire: <span class="font-normal text-gray-600">ရေမသုံးရ – fire blanket/wet chemical/CO₂ သုံး၊ exhaust ပိတ်</span></p><p class="font-semibold text-gray-900">Knife &amp; Burn: <span class="font-normal text-gray-600">ဓားသန်၊ လက်အိတ်၊ ပူသော ဟင်းအိုး ဂရုစိုက်</span></p><p class="font-semibold text-gray-900">Gas/Electric: <span class="font-normal text-gray-600">Cooker မဖွင့်ထားခဲ့၊ ယိုစိမ့်မှု စစ်</span></p><p class="font-semibold text-gray-900">Waste: <span class="font-normal text-gray-600">Food waste ကို MARPOL Annex V အရ ထုတ်ပစ်</span></p></div></div></div>
+            </section>
+
+            <section id="sec-19" class="content-section hidden fade-in space-y-5">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/90"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">Role · Ship Roles &amp; Others</div><p class="myanmar-text text-gray-600 text-sm sm:text-base mt-2">သင်္ဘောပေါ်ရှိ Department များ၊ အခြား ရာထူးများနှင့် အစီအစဉ်။ လိုအပ်ချက် အတိအကျ (ရက်လ၊ စာမေးပွဲ) သည် နိုင်ငံ၊ ကုမ္ပဏီ၊ သင်တန်းကျောင်းအလိုက် ကွာနိုင်သဖြင့် မိမိ၏ အာဏာပိုင်/ကုမ္ပဏီ စည်းမျဉ်းကို အတည်ပြုပါ။</p></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">01. Chain of Command</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Deck</div><p class="font-semibold text-gray-900">Master: <span class="font-normal text-gray-600">သင်္ဘောအကြီးအကဲ</span></p><p class="font-semibold text-gray-900">Chief Officer: <span class="font-normal text-gray-600">Cargo၊ deck၊ safety</span></p><p class="font-semibold text-gray-900">2nd Officer: <span class="font-normal text-gray-600">Navigation၊ chart၊ medical</span></p><p class="font-semibold text-gray-900">3rd Officer: <span class="font-normal text-gray-600">Safety equipment (LSA/FFA)၊ watch</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Engine &amp; Catering</div><p class="font-semibold text-gray-900">Chief Engineer: <span class="font-normal text-gray-600">Engine dept ခေါင်းဆောင်</span></p><p class="font-semibold text-gray-900">2nd/3rd/4th Eng: <span class="font-normal text-gray-600">Machinery ခွဲဝေတာဝန်</span></p><p class="font-semibold text-gray-900">Chief Cook / Steward: <span class="font-normal text-gray-600">Galley နှင့် accommodation</span></p></div></div></div><div class="bg-white p-5 rounded-2xl border border-gray-200/90 space-y-4"><div class="text-xs font-medium uppercase tracking-wider text-blue-600">02. အခြား ရာထူးများ</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Specialists</div><p class="font-semibold text-gray-900">ETO: <span class="font-normal text-gray-600">Electro-Technical Officer (STCW III/6) – လျှပ်စစ်၊ electronic စနစ်</span></p><p class="font-semibold text-gray-900">Electrician: <span class="font-normal text-gray-600">လျှပ်စစ်ပိုင်း ပြုပြင်ထိန်း (ရာထူးအမည် ကုမ္ပဏီအလိုက်)</span></p><p class="font-semibold text-gray-900">Pumpman: <span class="font-normal text-gray-600">Tanker တွင် cargo pump နှင့် piping</span></p><p class="font-semibold text-gray-900">Radio/GMDSS: <span class="font-normal text-gray-600">Bridge ၏ GMDSS ကိရိယာများကို OOW တာဝန်ယူ</span></p></div><div class="p-4 rounded-xl panel-surface space-y-2.5"><div class="text-xs font-semibold text-blue-600 uppercase">Seafarer Rights</div><p class="font-semibold text-gray-900">MLC 2006: <span class="font-normal text-gray-600">Hours of rest၊ လစာ၊ အစားအစာ၊ ဆေးကု၊ ပြန်ပို့ခွင့်</span></p><p class="font-semibold text-gray-900">တိုင်ကြား: <span class="font-normal text-gray-600">Master၊ Company၊ Flag State/Port State ထံ တိုင်ကြားနိုင်</span></p><p class="font-semibold text-gray-900">အခြေခံ: <span class="font-normal text-gray-600">Safety first၊ သင့်ကို ဘေးမကင်းလျှင် ရပ်၍ မေးပါ</span></p></div></div></div>
+            </section>
+            <!-- Bottom Navigation Buttons -->
+            <div class="mt-10 pt-6 border-t border-gray-200/90 flex items-center justify-between" id="bottom-nav">
+                <button id="prev-btn" onclick="navigateStep(-1)" class="px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center space-x-2 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <span>Previous</span>
+                </button>
+                <span id="step-indicator" class="text-xs font-medium text-gray-400">01 / 12</span>
+                <button id="next-btn" onclick="navigateStep(1)" class="px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed flex items-center space-x-2 transition-colors">
+                    <span>Next</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const sections = ['sec-1', 'sec-9', 'sec-2', 'sec-4', 'sec-5', 'sec-6', 'sec-3', 'sec-8', 'sec-7', 'sec-12', 'sec-10', 'sec-11', 'sec-13', 'sec-14', 'sec-15', 'sec-16', 'sec-17', 'sec-18', 'sec-19'];
+        let currentIndex = 0;
+
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleSidebar);
+
+        function showSection(sectionId) {
+            currentIndex = sections.indexOf(sectionId);
+            if (currentIndex === -1) currentIndex = 0;
+            
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const activeSec = document.getElementById(sectionId);
+            if (activeSec) {
+                activeSec.classList.remove('hidden');
+            }
+
+            // Update Marine Blue Sidebar Active Styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const badge = btn.querySelector('span:first-child');
+                if (btn.dataset.target === sectionId) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('text-gray-600', 'hover:bg-gray-100', 'hover:text-gray-900');
+                    badge.classList.add('bg-white/20', 'text-white');
+                    badge.classList.remove('bg-gray-100', 'text-gray-500');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('text-gray-600', 'hover:bg-gray-100', 'hover:text-gray-900');
+                    badge.classList.remove('bg-white/20', 'text-white');
+                    badge.classList.add('bg-gray-100', 'text-gray-500');
+                }
+            });
+
+            document.getElementById('bottom-nav').classList.remove('hidden');
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').disabled = currentIndex === sections.length - 1;
+            const currentFormatted = String(currentIndex + 1).padStart(2, '0');
+            const totalFormatted = String(sections.length).padStart(2, '0');
+            document.getElementById('step-indicator').textContent = `${currentFormatted} / ${totalFormatted}`;
+
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateStep(direction) {
+            const newIndex = currentIndex + direction;
+            if (newIndex >= 0 && newIndex < sections.length) {
+                showSection(sections[newIndex]);
+            }
+        }
+
+        function showAllSections() {
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('hidden');
+            });
+            document.getElementById('bottom-nav').classList.add('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const badge = btn.querySelector('span:first-child');
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100', 'hover:text-gray-900');
+                badge.classList.remove('bg-white/20', 'text-white');
+                badge.classList.add('bg-gray-100', 'text-gray-500');
+            });
+
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            showSection('sec-1');
+        });
+    </script>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <div id="dock" role="toolbar" aria-label="App controls">
+        <button id="btn-motion" title="Stop-motion on/off" aria-label="Stop-motion on/off"><i class="fa-solid fa-film"></i></button>
+        <button id="btn-theme" title="Light / Dark" aria-label="Light or dark mode"><i class="fa-solid fa-moon"></i></button>
+        <button id="btn-update" title="Check for updates" aria-label="Check for updates"><i class="fa-solid fa-arrows-rotate"></i><span class="dot"></span></button>
+    </div>
+    <div id="toast" role="status"></div>
+    <script>
+    (function(){
+      var APP_VERSION='1.1.0', root=document.documentElement, $=function(i){return document.getElementById(i)};
+      function toast(msg,action,fn){var t=$('toast');t.textContent=msg;if(action){var b=document.createElement('button');b.textContent=action;b.onclick=fn;t.appendChild(b)}t.style.display='block';clearTimeout(toast.h);if(!action)toast.h=setTimeout(function(){t.style.display='none'},2800)}
+      function syncTheme(){var d=root.classList.contains('dark');$('btn-theme').innerHTML='<i class="fa-solid '+(d?'fa-sun':'fa-moon')+'"></i>';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#07111d':'#0b1b2e'}
+      $('btn-theme').onclick=function(){var d=root.classList.toggle('dark');try{localStorage.setItem('msg-theme',d?'dark':'light')}catch(e){}syncTheme()};
+      syncTheme();
+      // Stop-motion: re-seed the displacement noise at ~8 frames per second
+      var seed=1,turb=$('boil-turb');
+      setInterval(function(){if(root.classList.contains('no-motion')||document.hidden)return;seed=seed%7+1;turb.setAttribute('seed',seed)},125);
+      $('btn-motion').onclick=function(){var off=root.classList.toggle('no-motion');try{localStorage.setItem('msg-motion',off?'off':'on')}catch(e){}toast(off?'Stop-motion ပိတ်ထားသည်':'Stop-motion ဖွင့်ထားသည်')};
+      // In-app updates: compares version.json on the server with this build
+      function applyUpdate(){var go=function(){location.reload()};if(window.caches){caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(go,go)}else go()}
+      function checkUpdate(manual){
+        fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+          if(v.version&&v.version!==APP_VERSION){$('dock').classList.add('has-update');toast('Update '+v.version+' ရနိုင်ပါပြီ'+(v.notes?' – '+v.notes:''),'Update လုပ်မည်',applyUpdate)}
+          else if(manual)toast('နောက်ဆုံးဗားရှင်း ('+APP_VERSION+') ဖြစ်ပါသည်')
+        }).catch(function(){if(manual)toast('အင်တာနက် မရှိပါ၊ နောက်မှ ပြန်စစ်ပါ')})}
+      $('btn-update').onclick=function(){checkUpdate(true)};
+      if(/^https?:/.test(location.protocol)){
+        if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+        window.addEventListener('load',function(){setTimeout(function(){checkUpdate(false)},1500)});
+        document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate(false)});
+      }
+    })();
+    </script>
+
+    <script>
+    (function(){
+      var role='all';try{role=localStorage.getItem('msg-role')||'all'}catch(e){}
+      function ok(b){var r=(b.dataset.roles||'all').split(' ');return role==='all'||r.indexOf('all')>-1||r.indexOf(role)>-1}
+      window.msgSectionOk=function(id){var b=document.querySelector('.nav-btn[data-target="'+id+'"]');return !b||ok(b)};
+      function apply(){
+        document.querySelectorAll('.role-chip').forEach(function(c){c.classList.toggle('on',c.dataset.role===role)});
+        document.querySelectorAll('.nav-btn').forEach(function(b){b.style.display=ok(b)?'':'none'});
+        document.querySelectorAll('#nav-menu > div').forEach(function(d){var any=[].some.call(d.querySelectorAll('.nav-btn'),function(b){return b.style.display!=='none'});d.style.display=any?'':'none'});
+      }
+      document.querySelectorAll('.role-chip').forEach(function(c){c.onclick=function(){role=c.dataset.role;try{localStorage.setItem('msg-role',role)}catch(e){}apply();var first=document.querySelector('.nav-btn:not([style*="none"])');if(first&&role!=='all')first.click()}});
+      window.navigateStep=function(d){var i=currentIndex+d;while(i>=0&&i<sections.length&&!msgSectionOk(sections[i]))i+=d;if(i>=0&&i<sections.length)showSection(sections[i])};
+      apply();
+    })();
+    </script>
+</body>
+</html>
